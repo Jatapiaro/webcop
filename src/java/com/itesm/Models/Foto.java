@@ -1,0 +1,143 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package com.itesm.Models;
+
+import java.io.Serializable;
+import javax.persistence.Basic;
+import javax.persistence.Column;
+import javax.persistence.Entity;
+import javax.persistence.GeneratedValue;
+import javax.persistence.GenerationType;
+import javax.persistence.Id;
+import javax.persistence.JoinColumn;
+import javax.persistence.Lob;
+import javax.persistence.ManyToOne;
+import javax.persistence.NamedQueries;
+import javax.persistence.NamedQuery;
+import javax.persistence.Table;
+import javax.validation.constraints.NotNull;
+import javax.validation.constraints.Size;
+import javax.xml.bind.annotation.XmlRootElement;
+
+/**
+ *
+ * @author jacobotapia
+ */
+@Entity
+@Table(name = "Foto")
+@XmlRootElement
+@NamedQueries({
+    @NamedQuery(name = "Foto.findAll", query = "SELECT f FROM Foto f"),
+    @NamedQuery(name = "Foto.findByIdFoto", query = "SELECT f FROM Foto f WHERE f.idFoto = :idFoto")})
+public class Foto implements Serializable {
+
+    private static final long serialVersionUID = 1L;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    @Basic(optional = false)
+    @Column(name = "idFoto")
+    private Integer idFoto;
+    @Basic(optional = false)
+    @NotNull
+    @Lob
+    @Column(name = "foto")
+    private byte[] foto;
+    @Basic(optional = false)
+    @NotNull
+    @Lob
+    @Size(min = 1, max = 65535)
+    @Column(name = "descripcion")
+    private String descripcion;
+    @Basic(optional = false)
+    @NotNull
+    @Lob
+    @Size(min = 1, max = 65535)
+    @Column(name = "nombre")
+    private String nombre;
+    @JoinColumn(name = "reporteID", referencedColumnName = "idReporte")
+    @ManyToOne(optional = false)
+    private Reporte reporteID;
+
+    public Foto() {
+    }
+
+    public Foto(Integer idFoto) {
+        this.idFoto = idFoto;
+    }
+
+    public Foto(Integer idFoto, byte[] foto, String descripcion, String nombre) {
+        this.idFoto = idFoto;
+        this.foto = foto;
+        this.descripcion = descripcion;
+        this.nombre = nombre;
+    }
+
+    public Integer getIdFoto() {
+        return idFoto;
+    }
+
+    public void setIdFoto(Integer idFoto) {
+        this.idFoto = idFoto;
+    }
+
+    public byte[] getFoto() {
+        return foto;
+    }
+
+    public void setFoto(byte[] foto) {
+        this.foto = foto;
+    }
+
+    public String getDescripcion() {
+        return descripcion;
+    }
+
+    public void setDescripcion(String descripcion) {
+        this.descripcion = descripcion;
+    }
+
+    public String getNombre() {
+        return nombre;
+    }
+
+    public void setNombre(String nombre) {
+        this.nombre = nombre;
+    }
+
+    public Reporte getReporteID() {
+        return reporteID;
+    }
+
+    public void setReporteID(Reporte reporteID) {
+        this.reporteID = reporteID;
+    }
+
+    @Override
+    public int hashCode() {
+        int hash = 0;
+        hash += (idFoto != null ? idFoto.hashCode() : 0);
+        return hash;
+    }
+
+    @Override
+    public boolean equals(Object object) {
+        // TODO: Warning - this method won't work in the case the id fields are not set
+        if (!(object instanceof Foto)) {
+            return false;
+        }
+        Foto other = (Foto) object;
+        if ((this.idFoto == null && other.idFoto != null) || (this.idFoto != null && !this.idFoto.equals(other.idFoto))) {
+            return false;
+        }
+        return true;
+    }
+
+    @Override
+    public String toString() {
+        return "com.itesm.Models.Foto[ idFoto=" + idFoto + " ]";
+    }
+    
+}
