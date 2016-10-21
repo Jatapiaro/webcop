@@ -35,13 +35,18 @@ public class InfractorController implements Serializable{
         infractores=new ArrayList<Infractor>();
     }
     
-    public void registrar(){
+    public void registrar() throws Exception{
+        this.infractor.encrypt();
         this.infractorEJB.create(infractor);
     }
     
-    public void listar(){
+    public void listar() throws Exception{
         this.infractores=this.infractorEJB.findAll();
+        for(Infractor f:infractores){
+            f.decrypt();
+        }
     }
+    
 
     /**
      * @return the infractor

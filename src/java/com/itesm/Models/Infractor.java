@@ -5,6 +5,7 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
 import java.util.Collection;
 import java.util.Date;
@@ -22,6 +23,7 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -101,6 +103,8 @@ public class Infractor implements Serializable {
     private Date fechaNacimiento;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "infractorID")
     private Collection<InfractorReporte> infractorReporteCollection;
+    @Transient
+    Dao encrypter;
 
     public Infractor() {
     }
@@ -234,6 +238,27 @@ public class Infractor implements Serializable {
     @Override
     public String toString() {
         return "com.itesm.Models.Infractor[ idInfractor=" + idInfractor + " ]";
+    }
+    
+    public int getEdad(){
+        
+        long ageInMillis = new Date().getYear() - this.fechaNacimiento.getYear();
+	return (int) ageInMillis;
+        
+    }
+    
+    public void encrypt() throws Exception{
+        this.nombre=this.encrypter.encrypt(this.nombre);
+        this.apellidoMaterno=this.encrypter.encrypt(this.apellidoMaterno);
+        this.apellidoPaterno=this.encrypter.encrypt(this.apellidoPaterno);
+        this.rfc=this.encrypter.encrypt(this.rfc);
+    }
+    
+    public void decrypt() throws Exception{
+        this.nombre=this.encrypter.decrypt(this.nombre);
+        this.rfc=this.encrypter.decrypt(this.rfc);
+        this.apellidoMaterno=this.encrypter.decrypt(this.apellidoMaterno);
+        this.apellidoPaterno=this.encrypter.decrypt(this.apellidoPaterno);
     }
     
 }

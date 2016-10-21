@@ -37,9 +37,7 @@
                     <p:outputLabel value="#{infractor.rfc}"/>
                 </p:column>
                 <p:column headerText="Nombre">
-                    <p:outputLabel value="#{infractor.nombre} "/>
-                    <p:outputLabel value="#{infractor.apellidoPaterno} "/>
-                    <p:outputLabel value="#{infractor.apellidoMaterno} "/>
+                    <p:outputLabel value="#{infractor.nombre} #{infractor.apellidoPaterno} #{infractor.apellidoMaterno}"/>
                 </p:column>
                 <p:column headerText="Edad">
                     <p:outputLabel value="#{infractor.edad}"/>
@@ -132,7 +130,7 @@
                     </p:row>                
 
                 </p:panelGrid>
-                <p:commandButton value="Registrar" actionListener="#{infractorController.registrar()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos').hide();" update=":infractorForm:data"/>
+                <p:commandButton value="Registrar" actionListener="#{infractorController.registrar()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos').hide();" update=":form:data"/>
             </h:form>
         </p:dialog> 
 

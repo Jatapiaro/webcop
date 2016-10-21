@@ -7,8 +7,8 @@
         <property name="databaseName" value="webcop"/>
         <property name="User" value="examadapt"/>
         <property name="Password" value=""/>
-        <property name="URL" value="jdbc:mysql://localhost:3306/examenadaptativo?zeroDateTimeBehavior=convertToNull"/>
+        <property name="URL" value="jdbc:mysql://localhost:3306/webcop?zeroDateTimeBehavior=convertToNull"/>
         <property name="driverClass" value="com.mysql.jdbc.Driver"/>
     </jdbc-connection-pool>
-    <jdbc-resource enabled="true" jndi-name="java:app/WebCop" object-type="user" pool-name="mysql_examenadaptativo_examadaptPool"/>
+    <jdbc-resource enabled="true" jndi-name="java:app/jdbc/webcop" object-type="user" pool-name="mysql_examenadaptativo_examadaptPool"/>
 </resources>
