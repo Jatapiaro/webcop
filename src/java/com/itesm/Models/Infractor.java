@@ -7,8 +7,8 @@ package com.itesm.Models;
 
 import com.itesm.Dao.Dao;
 import java.io.Serializable;
-import java.util.Collection;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -23,7 +23,6 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
-import javax.persistence.Transient;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -37,13 +36,13 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "Infractor")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Infractor.findAll", query = "SELECT i FROM Infractor i"),
-    @NamedQuery(name = "Infractor.findByIdInfractor", query = "SELECT i FROM Infractor i WHERE i.idInfractor = :idInfractor"),
-    @NamedQuery(name = "Infractor.findByGenero", query = "SELECT i FROM Infractor i WHERE i.genero = :genero"),
-    @NamedQuery(name = "Infractor.findByEtnia", query = "SELECT i FROM Infractor i WHERE i.etnia = :etnia"),
-    @NamedQuery(name = "Infractor.findByNivelEducacion", query = "SELECT i FROM Infractor i WHERE i.nivelEducacion = :nivelEducacion"),
-    @NamedQuery(name = "Infractor.findByReligion", query = "SELECT i FROM Infractor i WHERE i.religion = :religion"),
-    @NamedQuery(name = "Infractor.findByFechaNacimiento", query = "SELECT i FROM Infractor i WHERE i.fechaNacimiento = :fechaNacimiento")})
+    @NamedQuery(name = "Infractor.findAll", query = "SELECT i FROM Infractor i")
+    , @NamedQuery(name = "Infractor.findByIdInfractor", query = "SELECT i FROM Infractor i WHERE i.idInfractor = :idInfractor")
+    , @NamedQuery(name = "Infractor.findByGenero", query = "SELECT i FROM Infractor i WHERE i.genero = :genero")
+    , @NamedQuery(name = "Infractor.findByEtnia", query = "SELECT i FROM Infractor i WHERE i.etnia = :etnia")
+    , @NamedQuery(name = "Infractor.findByNivelEducacion", query = "SELECT i FROM Infractor i WHERE i.nivelEducacion = :nivelEducacion")
+    , @NamedQuery(name = "Infractor.findByReligion", query = "SELECT i FROM Infractor i WHERE i.religion = :religion")
+    , @NamedQuery(name = "Infractor.findByFechaNacimiento", query = "SELECT i FROM Infractor i WHERE i.fechaNacimiento = :fechaNacimiento")})
 public class Infractor implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -102,9 +101,7 @@ public class Infractor implements Serializable {
     @Temporal(TemporalType.DATE)
     private Date fechaNacimiento;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "infractorID")
-    private Collection<InfractorReporte> infractorReporteCollection;
-    @Transient
-    Dao encrypter;
+    private List<InfractorReporte> infractorReporteList;
 
     public Infractor() {
     }
@@ -207,12 +204,12 @@ public class Infractor implements Serializable {
     }
 
     @XmlTransient
-    public Collection<InfractorReporte> getInfractorReporteCollection() {
-        return infractorReporteCollection;
+    public List<InfractorReporte> getInfractorReporteList() {
+        return infractorReporteList;
     }
 
-    public void setInfractorReporteCollection(Collection<InfractorReporte> infractorReporteCollection) {
-        this.infractorReporteCollection = infractorReporteCollection;
+    public void setInfractorReporteList(List<InfractorReporte> infractorReporteList) {
+        this.infractorReporteList = infractorReporteList;
     }
 
     @Override
@@ -240,25 +237,28 @@ public class Infractor implements Serializable {
         return "com.itesm.Models.Infractor[ idInfractor=" + idInfractor + " ]";
     }
     
-    public int getEdad(){
-        
+    public int getEdad() {
+
         long ageInMillis = new Date().getYear() - this.fechaNacimiento.getYear();
-	return (int) ageInMillis;
-        
+        return (int) ageInMillis;
+
+    }
+
+    public void encrypt() throws Exception {
+        Dao d = new Dao();
+        this.nombre = d.encrypt(this.nombre);
+        this.apellidoMaterno = d.encrypt(this.apellidoMaterno);
+        this.apellidoPaterno = d.encrypt(this.apellidoPaterno);
+        this.rfc = d.encrypt(this.rfc);
+    }
+
+    public void decrypt() throws Exception {
+        Dao d = new Dao();
+        this.nombre = d.decrypt(this.nombre);
+        this.rfc = d.decrypt(this.rfc);
+        this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
+        this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
     }
     
-    public void encrypt() throws Exception{
-        this.nombre=this.encrypter.encrypt(this.nombre);
-        this.apellidoMaterno=this.encrypter.encrypt(this.apellidoMaterno);
-        this.apellidoPaterno=this.encrypter.encrypt(this.apellidoPaterno);
-        this.rfc=this.encrypter.encrypt(this.rfc);
-    }
-    
-    public void decrypt() throws Exception{
-        this.nombre=this.encrypter.decrypt(this.nombre);
-        this.rfc=this.encrypter.decrypt(this.rfc);
-        this.apellidoMaterno=this.encrypter.decrypt(this.apellidoMaterno);
-        this.apellidoPaterno=this.encrypter.decrypt(this.apellidoPaterno);
-    }
     
 }

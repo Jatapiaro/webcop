@@ -6,7 +6,7 @@
 package com.itesm.Models;
 
 import java.io.Serializable;
-import java.util.Collection;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -34,8 +34,8 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "Denunciante")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Denunciante.findAll", query = "SELECT d FROM Denunciante d"),
-    @NamedQuery(name = "Denunciante.findByIdDenunciante", query = "SELECT d FROM Denunciante d WHERE d.idDenunciante = :idDenunciante")})
+    @NamedQuery(name = "Denunciante.findAll", query = "SELECT d FROM Denunciante d")
+    , @NamedQuery(name = "Denunciante.findByIdDenunciante", query = "SELECT d FROM Denunciante d WHERE d.idDenunciante = :idDenunciante")})
 public class Denunciante implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -91,7 +91,7 @@ public class Denunciante implements Serializable {
     @Column(name = "calle")
     private String calle;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "denuncianteID")
-    private Collection<Reporte> reporteCollection;
+    private List<Reporte> reporteList;
     @JoinColumn(name = "direccionID", referencedColumnName = "codigoPostal")
     @ManyToOne(optional = false)
     private Direccion direccionID;
@@ -187,12 +187,12 @@ public class Denunciante implements Serializable {
     }
 
     @XmlTransient
-    public Collection<Reporte> getReporteCollection() {
-        return reporteCollection;
+    public List<Reporte> getReporteList() {
+        return reporteList;
     }
 
-    public void setReporteCollection(Collection<Reporte> reporteCollection) {
-        this.reporteCollection = reporteCollection;
+    public void setReporteList(List<Reporte> reporteList) {
+        this.reporteList = reporteList;
     }
 
     public Direccion getDireccionID() {

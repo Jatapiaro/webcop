@@ -7,7 +7,7 @@ package com.itesm.Models;
 
 import com.itesm.Dao.Dao;
 import java.io.Serializable;
-import java.util.Collection;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -31,8 +31,8 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "Direccion")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Direccion.findAll", query = "SELECT d FROM Direccion d"),
-    @NamedQuery(name = "Direccion.findByCodigoPostal", query = "SELECT d FROM Direccion d WHERE d.codigoPostal = :codigoPostal")})
+    @NamedQuery(name = "Direccion.findAll", query = "SELECT d FROM Direccion d")
+    , @NamedQuery(name = "Direccion.findByCodigoPostal", query = "SELECT d FROM Direccion d WHERE d.codigoPostal = :codigoPostal")})
 public class Direccion implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -60,15 +60,15 @@ public class Direccion implements Serializable {
     @Column(name = "estado")
     private String estado;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "direccionID")
-    private Collection<InfractorReporte> infractorReporteCollection;
+    private List<InfractorReporte> infractorReporteList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "direccionID")
-    private Collection<Reporte> reporteCollection;
+    private List<Reporte> reporteList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "direccionID")
-    private Collection<Testigo> testigoCollection;
+    private List<Testigo> testigoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "direccionID")
-    private Collection<Denunciante> denuncianteCollection;
+    private List<Denunciante> denuncianteList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idDireccion")
-    private Collection<Camara> camaraCollection;
+    private List<Camara> camaraList;
 
     public Direccion() {
     }
@@ -117,48 +117,48 @@ public class Direccion implements Serializable {
     }
 
     @XmlTransient
-    public Collection<InfractorReporte> getInfractorReporteCollection() {
-        return infractorReporteCollection;
+    public List<InfractorReporte> getInfractorReporteList() {
+        return infractorReporteList;
     }
 
-    public void setInfractorReporteCollection(Collection<InfractorReporte> infractorReporteCollection) {
-        this.infractorReporteCollection = infractorReporteCollection;
-    }
-
-    @XmlTransient
-    public Collection<Reporte> getReporteCollection() {
-        return reporteCollection;
-    }
-
-    public void setReporteCollection(Collection<Reporte> reporteCollection) {
-        this.reporteCollection = reporteCollection;
+    public void setInfractorReporteList(List<InfractorReporte> infractorReporteList) {
+        this.infractorReporteList = infractorReporteList;
     }
 
     @XmlTransient
-    public Collection<Testigo> getTestigoCollection() {
-        return testigoCollection;
+    public List<Reporte> getReporteList() {
+        return reporteList;
     }
 
-    public void setTestigoCollection(Collection<Testigo> testigoCollection) {
-        this.testigoCollection = testigoCollection;
-    }
-
-    @XmlTransient
-    public Collection<Denunciante> getDenuncianteCollection() {
-        return denuncianteCollection;
-    }
-
-    public void setDenuncianteCollection(Collection<Denunciante> denuncianteCollection) {
-        this.denuncianteCollection = denuncianteCollection;
+    public void setReporteList(List<Reporte> reporteList) {
+        this.reporteList = reporteList;
     }
 
     @XmlTransient
-    public Collection<Camara> getCamaraCollection() {
-        return camaraCollection;
+    public List<Testigo> getTestigoList() {
+        return testigoList;
     }
 
-    public void setCamaraCollection(Collection<Camara> camaraCollection) {
-        this.camaraCollection = camaraCollection;
+    public void setTestigoList(List<Testigo> testigoList) {
+        this.testigoList = testigoList;
+    }
+
+    @XmlTransient
+    public List<Denunciante> getDenuncianteList() {
+        return denuncianteList;
+    }
+
+    public void setDenuncianteList(List<Denunciante> denuncianteList) {
+        this.denuncianteList = denuncianteList;
+    }
+
+    @XmlTransient
+    public List<Camara> getCamaraList() {
+        return camaraList;
+    }
+
+    public void setCamaraList(List<Camara> camaraList) {
+        this.camaraList = camaraList;
     }
 
     @Override
@@ -180,26 +180,23 @@ public class Direccion implements Serializable {
         }
         return true;
     }
-
+    
     @Override
     public String toString() {
         String s = "Estado: " + this.estado + ", Municipio: " + this.municipio + ""
                 + ", Colonia: " + this.colonia + ", Código Postal: " + this.codigoPostal;
-        if (s.equals("Estado: No encontrado, Municipio: No encontrado, "
-                + "Colonia: No encontrado, Código Postal: 0") || s.equals(
-                        "Estado: null, Municipio: null, Colonia: null, Código Postal: 0")
-                || s.equals("Estado: , Municipio: , Colonia: , Código Postal: 0")) {
+        if (s.equals("Estado: null, Municipio: null, Colonia: null, Código Postal: null")) {
             return "Dirección no encontrada";
         } else {
             return s;
         }
     }
-    
-    public void decrypt() throws Exception{
-        Dao d=new Dao();
-        this.estado=d.decrypt(this.estado);
-        this.municipio=d.decrypt(this.municipio);
-        this.colonia=d.decrypt(this.colonia);
+
+    public void decrypt() throws Exception {
+        Dao d = new Dao();
+        this.estado = d.decrypt(this.estado);
+        this.municipio = d.decrypt(this.municipio);
+        this.colonia = d.decrypt(this.colonia);
     }
     
 }

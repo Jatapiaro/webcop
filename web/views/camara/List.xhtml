@@ -49,8 +49,8 @@
                 <p:column headerText="Ubicación: Colonia" filterBy="#{camara.idDireccion.colonia}" filterMatchMode="contains">
                     <p:outputLabel value="#{camara.idDireccion.colonia}"/>
                 </p:column> 
-                <p:column headerText="Ubicación: Calle" filterBy="#{camara.direccion.calle}" filterMatchMode="contains">
-                    <p:outputLabel value="#{camara.idDireccion.calle}"/>
+                <p:column headerText="Ubicación: Calle">
+                    <p:outputLabel value="#{camara.calle}"/>
                 </p:column>                 
                 <!--<p:column headerText="Modificar">
                     <p:commandButton value="Modificar" actionListener="#{camaraBean.findOne(camara.id)}" oncomplete="PF('widgetDatos2').show();" update=":dialogDatos2"/>
@@ -77,13 +77,13 @@
                         <p:column>
                             <p:outputLabel for="Dirección" value="Direccion (sólo código postal) "/>
                             <p:inputMask id="Dirección" mask="99999" value="#{camaraController.camara.idDireccion.codigoPostal}" required="true">
-                                <p:ajax update="some" listener="#{camaraController.validarDireccion()}" event="keyup"/>
+                                <p:ajax update="some" listener="#{camaraController.validarDireccion()}" event="change"/>
                             </p:inputMask>
                         </p:column>
                     </p:row>
                     <p:row>
                         <p:column>
-                            <p:outputLabel id="some" rendered="#{camaraController.camara.idDireccion.colonia ne null}" value="#{camaraController.camara.idDireccion}"/>
+                            <p:outputLabel id="some" value="#{camaraController.camara.idDireccion}"/>
                         </p:column>
                     </p:row>
                     <p:row>

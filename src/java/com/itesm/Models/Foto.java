@@ -30,8 +30,8 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "Foto")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Foto.findAll", query = "SELECT f FROM Foto f"),
-    @NamedQuery(name = "Foto.findByIdFoto", query = "SELECT f FROM Foto f WHERE f.idFoto = :idFoto")})
+    @NamedQuery(name = "Foto.findAll", query = "SELECT f FROM Foto f")
+    , @NamedQuery(name = "Foto.findByIdFoto", query = "SELECT f FROM Foto f WHERE f.idFoto = :idFoto")})
 public class Foto implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -43,8 +43,9 @@ public class Foto implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Lob
+    @Size(min = 1, max = 65535)
     @Column(name = "foto")
-    private byte[] foto;
+    private String foto;
     @Basic(optional = false)
     @NotNull
     @Lob
@@ -68,7 +69,7 @@ public class Foto implements Serializable {
         this.idFoto = idFoto;
     }
 
-    public Foto(Integer idFoto, byte[] foto, String descripcion, String nombre) {
+    public Foto(Integer idFoto, String foto, String descripcion, String nombre) {
         this.idFoto = idFoto;
         this.foto = foto;
         this.descripcion = descripcion;
@@ -83,11 +84,11 @@ public class Foto implements Serializable {
         this.idFoto = idFoto;
     }
 
-    public byte[] getFoto() {
+    public String getFoto() {
         return foto;
     }
 
-    public void setFoto(byte[] foto) {
+    public void setFoto(String foto) {
         this.foto = foto;
     }
 

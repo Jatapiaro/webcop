@@ -30,8 +30,8 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "Video")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Video.findAll", query = "SELECT v FROM Video v"),
-    @NamedQuery(name = "Video.findByIdVideo", query = "SELECT v FROM Video v WHERE v.idVideo = :idVideo")})
+    @NamedQuery(name = "Video.findAll", query = "SELECT v FROM Video v")
+    , @NamedQuery(name = "Video.findByIdVideo", query = "SELECT v FROM Video v WHERE v.idVideo = :idVideo")})
 public class Video implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -55,8 +55,9 @@ public class Video implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Lob
+    @Size(min = 1, max = 65535)
     @Column(name = "video")
-    private byte[] video;
+    private String video;
     @JoinColumn(name = "reporteID", referencedColumnName = "idReporte")
     @ManyToOne(optional = false)
     private Reporte reporteID;
@@ -68,7 +69,7 @@ public class Video implements Serializable {
         this.idVideo = idVideo;
     }
 
-    public Video(Integer idVideo, String nombre, String descripcion, byte[] video) {
+    public Video(Integer idVideo, String nombre, String descripcion, String video) {
         this.idVideo = idVideo;
         this.nombre = nombre;
         this.descripcion = descripcion;
@@ -99,11 +100,11 @@ public class Video implements Serializable {
         this.descripcion = descripcion;
     }
 
-    public byte[] getVideo() {
+    public String getVideo() {
         return video;
     }
 
-    public void setVideo(byte[] video) {
+    public void setVideo(String video) {
         this.video = video;
     }
 

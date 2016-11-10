@@ -30,9 +30,9 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "ElementoReporte")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "ElementoReporte.findAll", query = "SELECT e FROM ElementoReporte e"),
-    @NamedQuery(name = "ElementoReporte.findByIdElementoReporte", query = "SELECT e FROM ElementoReporte e WHERE e.idElementoReporte = :idElementoReporte"),
-    @NamedQuery(name = "ElementoReporte.findByContesto", query = "SELECT e FROM ElementoReporte e WHERE e.contesto = :contesto")})
+    @NamedQuery(name = "ElementoReporte.findAll", query = "SELECT e FROM ElementoReporte e")
+    , @NamedQuery(name = "ElementoReporte.findByIdElementoReporte", query = "SELECT e FROM ElementoReporte e WHERE e.idElementoReporte = :idElementoReporte")
+    , @NamedQuery(name = "ElementoReporte.findByContesto", query = "SELECT e FROM ElementoReporte e WHERE e.contesto = :contesto")})
 public class ElementoReporte implements Serializable {
 
     private static final long serialVersionUID = 1L;

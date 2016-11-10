@@ -6,8 +6,8 @@
 package com.itesm.Models;
 
 import java.io.Serializable;
-import java.util.Collection;
 import java.util.Date;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -37,9 +37,9 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "Reporte")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Reporte.findAll", query = "SELECT r FROM Reporte r"),
-    @NamedQuery(name = "Reporte.findByIdReporte", query = "SELECT r FROM Reporte r WHERE r.idReporte = :idReporte"),
-    @NamedQuery(name = "Reporte.findByFechaHora", query = "SELECT r FROM Reporte r WHERE r.fechaHora = :fechaHora")})
+    @NamedQuery(name = "Reporte.findAll", query = "SELECT r FROM Reporte r")
+    , @NamedQuery(name = "Reporte.findByIdReporte", query = "SELECT r FROM Reporte r WHERE r.idReporte = :idReporte")
+    , @NamedQuery(name = "Reporte.findByFechaHora", query = "SELECT r FROM Reporte r WHERE r.fechaHora = :fechaHora")})
 public class Reporte implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -78,9 +78,9 @@ public class Reporte implements Serializable {
     @Column(name = "calle")
     private String calle;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "reporteID")
-    private Collection<Foto> fotoCollection;
+    private List<Foto> fotoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "reporteID")
-    private Collection<InfractorReporte> infractorReporteCollection;
+    private List<InfractorReporte> infractorReporteList;
     @JoinColumn(name = "sectorID", referencedColumnName = "idSector")
     @ManyToOne(optional = false)
     private Sector sectorID;
@@ -94,11 +94,13 @@ public class Reporte implements Serializable {
     @ManyToOne(optional = false)
     private Camara camaraID;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "reporteID")
-    private Collection<ElementoReporte> elementoReporteCollection;
+    private List<Objeto> objetoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "reporteID")
-    private Collection<Testigo> testigoCollection;
+    private List<ElementoReporte> elementoReporteList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "reporteID")
-    private Collection<Video> videoCollection;
+    private List<Testigo> testigoList;
+    @OneToMany(cascade = CascadeType.ALL, mappedBy = "reporteID")
+    private List<Video> videoList;
 
     public Reporte() {
     }
@@ -165,21 +167,21 @@ public class Reporte implements Serializable {
     }
 
     @XmlTransient
-    public Collection<Foto> getFotoCollection() {
-        return fotoCollection;
+    public List<Foto> getFotoList() {
+        return fotoList;
     }
 
-    public void setFotoCollection(Collection<Foto> fotoCollection) {
-        this.fotoCollection = fotoCollection;
+    public void setFotoList(List<Foto> fotoList) {
+        this.fotoList = fotoList;
     }
 
     @XmlTransient
-    public Collection<InfractorReporte> getInfractorReporteCollection() {
-        return infractorReporteCollection;
+    public List<InfractorReporte> getInfractorReporteList() {
+        return infractorReporteList;
     }
 
-    public void setInfractorReporteCollection(Collection<InfractorReporte> infractorReporteCollection) {
-        this.infractorReporteCollection = infractorReporteCollection;
+    public void setInfractorReporteList(List<InfractorReporte> infractorReporteList) {
+        this.infractorReporteList = infractorReporteList;
     }
 
     public Sector getSectorID() {
@@ -215,30 +217,39 @@ public class Reporte implements Serializable {
     }
 
     @XmlTransient
-    public Collection<ElementoReporte> getElementoReporteCollection() {
-        return elementoReporteCollection;
+    public List<Objeto> getObjetoList() {
+        return objetoList;
     }
 
-    public void setElementoReporteCollection(Collection<ElementoReporte> elementoReporteCollection) {
-        this.elementoReporteCollection = elementoReporteCollection;
-    }
-
-    @XmlTransient
-    public Collection<Testigo> getTestigoCollection() {
-        return testigoCollection;
-    }
-
-    public void setTestigoCollection(Collection<Testigo> testigoCollection) {
-        this.testigoCollection = testigoCollection;
+    public void setObjetoList(List<Objeto> objetoList) {
+        this.objetoList = objetoList;
     }
 
     @XmlTransient
-    public Collection<Video> getVideoCollection() {
-        return videoCollection;
+    public List<ElementoReporte> getElementoReporteList() {
+        return elementoReporteList;
     }
 
-    public void setVideoCollection(Collection<Video> videoCollection) {
-        this.videoCollection = videoCollection;
+    public void setElementoReporteList(List<ElementoReporte> elementoReporteList) {
+        this.elementoReporteList = elementoReporteList;
+    }
+
+    @XmlTransient
+    public List<Testigo> getTestigoList() {
+        return testigoList;
+    }
+
+    public void setTestigoList(List<Testigo> testigoList) {
+        this.testigoList = testigoList;
+    }
+
+    @XmlTransient
+    public List<Video> getVideoList() {
+        return videoList;
+    }
+
+    public void setVideoList(List<Video> videoList) {
+        this.videoList = videoList;
     }
 
     @Override

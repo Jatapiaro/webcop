@@ -39,8 +39,11 @@ public class CamaraController implements Serializable{
         this.camaras=new ArrayList<Camara>();
     }
     
-    public void listar(){
+    public void listar() throws Exception{
         this.camaras=this.camaraEJB.findAll();
+        for(Camara c : camaras){
+            c.getIdDireccion().decrypt();
+        }
     }
     
     public void crear(){
@@ -77,15 +80,8 @@ public class CamaraController implements Serializable{
     
     public void validarDireccion() throws Exception{
         Direccion d=this.direccionEJB.find(this.camara.getIdDireccion().getCodigoPostal());
-        System.out.println("Direccion: "+d);
-        if(d!=null){
-            d.decrypt();
-            this.camara.setIdDireccion(d);
-        }else{
-            d=new Direccion();
-            d.setColonia(null);
-            this.camara.setIdDireccion(d);
-        }
+        d.decrypt();
+        this.camara.setIdDireccion(d);
     }
     
     

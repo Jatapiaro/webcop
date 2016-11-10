@@ -6,7 +6,7 @@
 package com.itesm.Models;
 
 import java.io.Serializable;
-import java.util.Collection;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -32,10 +32,10 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "Sector")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Sector.findAll", query = "SELECT s FROM Sector s"),
-    @NamedQuery(name = "Sector.findByIdSector", query = "SELECT s FROM Sector s WHERE s.idSector = :idSector"),
-    @NamedQuery(name = "Sector.findByIdentificador", query = "SELECT s FROM Sector s WHERE s.identificador = :identificador"),
-    @NamedQuery(name = "Sector.findByActivo", query = "SELECT s FROM Sector s WHERE s.activo = :activo")})
+    @NamedQuery(name = "Sector.findAll", query = "SELECT s FROM Sector s")
+    , @NamedQuery(name = "Sector.findByIdSector", query = "SELECT s FROM Sector s WHERE s.idSector = :idSector")
+    , @NamedQuery(name = "Sector.findByIdentificador", query = "SELECT s FROM Sector s WHERE s.identificador = :identificador")
+    , @NamedQuery(name = "Sector.findByActivo", query = "SELECT s FROM Sector s WHERE s.activo = :activo")})
 public class Sector implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -59,11 +59,11 @@ public class Sector implements Serializable {
     @Column(name = "activo")
     private boolean activo;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sectorID")
-    private Collection<Reporte> reporteCollection;
+    private List<Reporte> reporteList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sectorID")
-    private Collection<Elemento> elementoCollection;
+    private List<Elemento> elementoList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "sectorID")
-    private Collection<Patrulla> patrullaCollection;
+    private List<Patrulla> patrullaList;
 
     public Sector() {
     }
@@ -112,30 +112,30 @@ public class Sector implements Serializable {
     }
 
     @XmlTransient
-    public Collection<Reporte> getReporteCollection() {
-        return reporteCollection;
+    public List<Reporte> getReporteList() {
+        return reporteList;
     }
 
-    public void setReporteCollection(Collection<Reporte> reporteCollection) {
-        this.reporteCollection = reporteCollection;
-    }
-
-    @XmlTransient
-    public Collection<Elemento> getElementoCollection() {
-        return elementoCollection;
-    }
-
-    public void setElementoCollection(Collection<Elemento> elementoCollection) {
-        this.elementoCollection = elementoCollection;
+    public void setReporteList(List<Reporte> reporteList) {
+        this.reporteList = reporteList;
     }
 
     @XmlTransient
-    public Collection<Patrulla> getPatrullaCollection() {
-        return patrullaCollection;
+    public List<Elemento> getElementoList() {
+        return elementoList;
     }
 
-    public void setPatrullaCollection(Collection<Patrulla> patrullaCollection) {
-        this.patrullaCollection = patrullaCollection;
+    public void setElementoList(List<Elemento> elementoList) {
+        this.elementoList = elementoList;
+    }
+
+    @XmlTransient
+    public List<Patrulla> getPatrullaList() {
+        return patrullaList;
+    }
+
+    public void setPatrullaList(List<Patrulla> patrullaList) {
+        this.patrullaList = patrullaList;
     }
 
     @Override
@@ -162,6 +162,5 @@ public class Sector implements Serializable {
     public String toString() {
         return "com.itesm.Models.Sector[ idSector=" + idSector + " ]";
     }
-    
     
 }

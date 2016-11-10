@@ -30,9 +30,9 @@ import javax.xml.bind.annotation.XmlRootElement;
 @Table(name = "InfractorReporte")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "InfractorReporte.findAll", query = "SELECT i FROM InfractorReporte i"),
-    @NamedQuery(name = "InfractorReporte.findByIdInfractorReporte", query = "SELECT i FROM InfractorReporte i WHERE i.idInfractorReporte = :idInfractorReporte"),
-    @NamedQuery(name = "InfractorReporte.findByHasImage", query = "SELECT i FROM InfractorReporte i WHERE i.hasImage = :hasImage")})
+    @NamedQuery(name = "InfractorReporte.findAll", query = "SELECT i FROM InfractorReporte i")
+    , @NamedQuery(name = "InfractorReporte.findByIdInfractorReporte", query = "SELECT i FROM InfractorReporte i WHERE i.idInfractorReporte = :idInfractorReporte")
+    , @NamedQuery(name = "InfractorReporte.findByHasImage", query = "SELECT i FROM InfractorReporte i WHERE i.hasImage = :hasImage")})
 public class InfractorReporte implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -42,8 +42,9 @@ public class InfractorReporte implements Serializable {
     @Column(name = "idInfractorReporte")
     private Integer idInfractorReporte;
     @Lob
+    @Size(max = 65535)
     @Column(name = "imagen")
-    private byte[] imagen;
+    private String imagen;
     @Basic(optional = false)
     @NotNull
     @Column(name = "hasImage")
@@ -85,11 +86,11 @@ public class InfractorReporte implements Serializable {
         this.idInfractorReporte = idInfractorReporte;
     }
 
-    public byte[] getImagen() {
+    public String getImagen() {
         return imagen;
     }
 
-    public void setImagen(byte[] imagen) {
+    public void setImagen(String imagen) {
         this.imagen = imagen;
     }
 

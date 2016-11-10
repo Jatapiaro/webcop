@@ -6,7 +6,7 @@
 package com.itesm.Models;
 
 import java.io.Serializable;
-import java.util.Collection;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -34,10 +34,10 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "Camara")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Camara.findAll", query = "SELECT c FROM Camara c"),
-    @NamedQuery(name = "Camara.findByIdCamara", query = "SELECT c FROM Camara c WHERE c.idCamara = :idCamara"),
-    @NamedQuery(name = "Camara.findByIdentificador", query = "SELECT c FROM Camara c WHERE c.identificador = :identificador"),
-    @NamedQuery(name = "Camara.findByActivo", query = "SELECT c FROM Camara c WHERE c.activo = :activo")})
+    @NamedQuery(name = "Camara.findAll", query = "SELECT c FROM Camara c")
+    , @NamedQuery(name = "Camara.findByIdCamara", query = "SELECT c FROM Camara c WHERE c.idCamara = :idCamara")
+    , @NamedQuery(name = "Camara.findByIdentificador", query = "SELECT c FROM Camara c WHERE c.identificador = :identificador")
+    , @NamedQuery(name = "Camara.findByActivo", query = "SELECT c FROM Camara c WHERE c.activo = :activo")})
 public class Camara implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -61,13 +61,13 @@ public class Camara implements Serializable {
     @Column(name = "activo")
     private boolean activo;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "camaraID")
-    private Collection<Reporte> reporteCollection;
+    private List<Reporte> reporteList;
     @JoinColumn(name = "idDireccion", referencedColumnName = "codigoPostal")
     @ManyToOne(optional = false)
     private Direccion idDireccion;
 
     public Camara() {
-        this.idDireccion=new Direccion();
+        this.idDireccion = new Direccion();
     }
 
     public Camara(Integer idCamara) {
@@ -114,12 +114,12 @@ public class Camara implements Serializable {
     }
 
     @XmlTransient
-    public Collection<Reporte> getReporteCollection() {
-        return reporteCollection;
+    public List<Reporte> getReporteList() {
+        return reporteList;
     }
 
-    public void setReporteCollection(Collection<Reporte> reporteCollection) {
-        this.reporteCollection = reporteCollection;
+    public void setReporteList(List<Reporte> reporteList) {
+        this.reporteList = reporteList;
     }
 
     public Direccion getIdDireccion() {

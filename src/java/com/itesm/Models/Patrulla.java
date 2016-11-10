@@ -7,7 +7,7 @@ package com.itesm.Models;
 
 import com.itesm.Dao.Dao;
 import java.io.Serializable;
-import java.util.Collection;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -35,9 +35,9 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "Patrulla")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Patrulla.findAll", query = "SELECT p FROM Patrulla p"),
-    @NamedQuery(name = "Patrulla.findByIdPatrulla", query = "SELECT p FROM Patrulla p WHERE p.idPatrulla = :idPatrulla"),
-    @NamedQuery(name = "Patrulla.findByActivo", query = "SELECT p FROM Patrulla p WHERE p.activo = :activo")})
+    @NamedQuery(name = "Patrulla.findAll", query = "SELECT p FROM Patrulla p")
+    , @NamedQuery(name = "Patrulla.findByIdPatrulla", query = "SELECT p FROM Patrulla p WHERE p.idPatrulla = :idPatrulla")
+    , @NamedQuery(name = "Patrulla.findByActivo", query = "SELECT p FROM Patrulla p WHERE p.activo = :activo")})
 public class Patrulla implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -69,7 +69,7 @@ public class Patrulla implements Serializable {
     @Column(name = "activo")
     private boolean activo;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "patrullaID")
-    private Collection<ElementoReporte> elementoReporteCollection;
+    private List<ElementoReporte> elementoReporteList;
     @JoinColumn(name = "sectorID", referencedColumnName = "idSector")
     @ManyToOne(optional = false)
     private Sector sectorID;
@@ -130,12 +130,12 @@ public class Patrulla implements Serializable {
     }
 
     @XmlTransient
-    public Collection<ElementoReporte> getElementoReporteCollection() {
-        return elementoReporteCollection;
+    public List<ElementoReporte> getElementoReporteList() {
+        return elementoReporteList;
     }
 
-    public void setElementoReporteCollection(Collection<ElementoReporte> elementoReporteCollection) {
-        this.elementoReporteCollection = elementoReporteCollection;
+    public void setElementoReporteList(List<ElementoReporte> elementoReporteList) {
+        this.elementoReporteList = elementoReporteList;
     }
 
     public Sector getSectorID() {
@@ -165,22 +165,22 @@ public class Patrulla implements Serializable {
         }
         return true;
     }
+    
+    public void encrypt() throws Exception {
+        Dao d = new Dao();
+        this.placas = d.encrypt(this.placas);
+        this.marca = d.encrypt(this.marca);
+    }
+
+    public void decrypt() throws Exception {
+        Dao d = new Dao();
+        this.placas = d.decrypt(this.placas);
+        this.marca = d.decrypt(this.marca);
+    }
 
     @Override
     public String toString() {
         return "com.itesm.Models.Patrulla[ idPatrulla=" + idPatrulla + " ]";
-    }
-    
-    public void encrypt() throws Exception{
-        Dao d=new Dao();
-        this.placas=d.encrypt(this.placas);
-        this.marca=d.encrypt(this.marca);
-    }
-    
-    public void decrypt() throws Exception{
-        Dao d = new Dao();
-        this.placas = d.decrypt(this.placas);
-        this.marca = d.decrypt(this.marca);
     }
     
 }

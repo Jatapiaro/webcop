@@ -7,7 +7,7 @@ package com.itesm.Models;
 
 import com.itesm.Dao.Dao;
 import java.io.Serializable;
-import java.util.Collection;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -35,10 +35,10 @@ import javax.xml.bind.annotation.XmlTransient;
 @Table(name = "Elemento")
 @XmlRootElement
 @NamedQueries({
-    @NamedQuery(name = "Elemento.findAll", query = "SELECT e FROM Elemento e"),
-    @NamedQuery(name = "Elemento.findByIdElemento", query = "SELECT e FROM Elemento e WHERE e.idElemento = :idElemento"),
-    @NamedQuery(name = "Elemento.findByNivelAcceso", query = "SELECT e FROM Elemento e WHERE e.nivelAcceso = :nivelAcceso"),
-    @NamedQuery(name = "Elemento.findByActivo", query = "SELECT e FROM Elemento e WHERE e.activo = :activo")})
+    @NamedQuery(name = "Elemento.findAll", query = "SELECT e FROM Elemento e")
+    , @NamedQuery(name = "Elemento.findByIdElemento", query = "SELECT e FROM Elemento e WHERE e.idElemento = :idElemento")
+    , @NamedQuery(name = "Elemento.findByNivelAcceso", query = "SELECT e FROM Elemento e WHERE e.nivelAcceso = :nivelAcceso")
+    , @NamedQuery(name = "Elemento.findByActivo", query = "SELECT e FROM Elemento e WHERE e.activo = :activo")})
 public class Elemento implements Serializable {
 
     private static final long serialVersionUID = 1L;
@@ -89,7 +89,7 @@ public class Elemento implements Serializable {
     @ManyToOne(optional = false)
     private Sector sectorID;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "elementoID")
-    private Collection<ElementoReporte> elementoReporteCollection;
+    private List<ElementoReporte> elementoReporteList;
 
     public Elemento() {
     }
@@ -182,12 +182,12 @@ public class Elemento implements Serializable {
     }
 
     @XmlTransient
-    public Collection<ElementoReporte> getElementoReporteCollection() {
-        return elementoReporteCollection;
+    public List<ElementoReporte> getElementoReporteList() {
+        return elementoReporteList;
     }
 
-    public void setElementoReporteCollection(Collection<ElementoReporte> elementoReporteCollection) {
-        this.elementoReporteCollection = elementoReporteCollection;
+    public void setElementoReporteList(List<ElementoReporte> elementoReporteList) {
+        this.elementoReporteList = elementoReporteList;
     }
 
     @Override
@@ -209,25 +209,25 @@ public class Elemento implements Serializable {
         }
         return true;
     }
+
+    @Override
+    public String toString() {
+        return "com.itesm.Models.Elemento[ idElemento=" + idElemento + " ]";
+    }
     
-    public void encrypt() throws Exception{
+    public void encrypt() throws Exception {
         Dao d = new Dao();
         this.nombre = d.encrypt(this.nombre);
         this.apellidoPaterno = d.encrypt(this.apellidoPaterno);
         this.apellidoMaterno = d.encrypt(this.apellidoMaterno);
         this.password = d.encrypt(this.password);
     }
-    
-    public void decrypt() throws Exception{
+
+    public void decrypt() throws Exception {
         Dao d = new Dao();
         this.nombre = d.decrypt(this.nombre);
         this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
         this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
-    }
-
-    @Override
-    public String toString() {
-        return "com.itesm.Models.Elemento[ idElemento=" + idElemento + " ]";
     }
     
 }
