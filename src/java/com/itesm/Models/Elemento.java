@@ -5,6 +5,7 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
 import java.util.Collection;
 import javax.persistence.Basic;
@@ -207,6 +208,21 @@ public class Elemento implements Serializable {
             return false;
         }
         return true;
+    }
+    
+    public void encrypt() throws Exception{
+        Dao d = new Dao();
+        this.nombre = d.encrypt(this.nombre);
+        this.apellidoPaterno = d.encrypt(this.apellidoPaterno);
+        this.apellidoMaterno = d.encrypt(this.apellidoMaterno);
+        this.password = d.encrypt(this.password);
+    }
+    
+    public void decrypt() throws Exception{
+        Dao d = new Dao();
+        this.nombre = d.decrypt(this.nombre);
+        this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
+        this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
     }
 
     @Override

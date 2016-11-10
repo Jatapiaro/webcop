@@ -163,4 +163,5 @@ public class Sector implements Serializable {
         return "com.itesm.Models.Sector[ idSector=" + idSector + " ]";
     }
     
+    
 }

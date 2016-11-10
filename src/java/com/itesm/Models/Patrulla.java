@@ -5,6 +5,7 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
 import java.util.Collection;
 import javax.persistence.Basic;
@@ -168,6 +169,18 @@ public class Patrulla implements Serializable {
     @Override
     public String toString() {
         return "com.itesm.Models.Patrulla[ idPatrulla=" + idPatrulla + " ]";
+    }
+    
+    public void encrypt() throws Exception{
+        Dao d=new Dao();
+        this.placas=d.encrypt(this.placas);
+        this.marca=d.encrypt(this.marca);
+    }
+    
+    public void decrypt() throws Exception{
+        Dao d = new Dao();
+        this.placas = d.decrypt(this.placas);
+        this.marca = d.decrypt(this.marca);
     }
     
 }
