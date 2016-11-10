@@ -67,6 +67,7 @@ public class Camara implements Serializable {
     private Direccion idDireccion;
 
     public Camara() {
+        this.idDireccion=new Direccion();
     }
 
     public Camara(Integer idCamara) {

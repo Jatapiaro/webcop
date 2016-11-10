@@ -5,6 +5,7 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
 import java.util.Collection;
 import javax.persistence.Basic;
@@ -182,7 +183,23 @@ public class Direccion implements Serializable {
 
     @Override
     public String toString() {
-        return "com.itesm.Models.Direccion[ codigoPostal=" + codigoPostal + " ]";
+        String s = "Estado: " + this.estado + ", Municipio: " + this.municipio + ""
+                + ", Colonia: " + this.colonia + ", Código Postal: " + this.codigoPostal;
+        if (s.equals("Estado: No encontrado, Municipio: No encontrado, "
+                + "Colonia: No encontrado, Código Postal: 0") || s.equals(
+                        "Estado: null, Municipio: null, Colonia: null, Código Postal: 0")
+                || s.equals("Estado: , Municipio: , Colonia: , Código Postal: 0")) {
+            return "Dirección no encontrada";
+        } else {
+            return s;
+        }
+    }
+    
+    public void decrypt() throws Exception{
+        Dao d=new Dao();
+        this.estado=d.decrypt(this.estado);
+        this.municipio=d.decrypt(this.municipio);
+        this.colonia=d.decrypt(this.colonia);
     }
     
 }
