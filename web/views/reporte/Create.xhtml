@@ -1,0 +1,267 @@
+<ui:composition template="/WEB-INF/admin.xhtml"
+                xmlns="http://www.w3.org/1999/xhtml"
+                xmlns:f="http://xmlns.jcp.org/jsf/core"
+                xmlns:h="http://xmlns.jcp.org/jsf/html"
+                xmlns:p="http://primefaces.org/ui"
+                xmlns:ui="http://xmlns.jcp.org/jsf/facelets">
+
+    <ui:define name="title">
+        Reportes
+    </ui:define>
+
+    <style>
+        .ui-panelgrid * {
+            border : 0px !important;
+        }
+        .ui-dialog{
+            top: 0px !important;
+            left: 0px !important;
+        }
+        .ui-icon.fa {
+            font-size: 12px;
+        }  
+    </style> 
+
+    <ui:define name="content">
+
+        <f:metadata>
+            <!--<f:event type="preRenderView" listener="#{reporteController.listar()}"/>-->
+        </f:metadata>
+        
+        <h:form id="form">
+            <p:wizard>
+                <p:tab title="Reporte">
+                    <p:panel header="Datos generales del reporte">
+                        <p:messages />
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column><strong>
+                                        <p:outputLabel value="Folio: #{reporteController.reporte.folio}"/>
+                                    </strong></p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="Título" value="Título: "/>
+                                    <p:inputText id="Título" value="#{reporteController.reporte.titulo}" required="true"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="Hecho" value="Hecho: "/>
+
+                                    <p:inputText id="Hecho" value="#{reporteController.reporte.hecho}" required="true"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="Direccion" value="Dirección (Ingresar solo Código Postal): "/>
+                                    <p:inputMask mask="99999" id="Direccion" value="#{reporteController.reporte.direccionID.codigoPostal}" required="true">
+                                        <!--<p:ajax update="direction" listener="#{reporteController.validarDireccion()}" event="keyup"/>-->
+                                    </p:inputMask>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel id="direction" value="#{reporteController.reporte.direccionID}"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="CalleI" value="Calle donde ocurrió el incidente: "/>
+                                    <p:inputText id="CalleI" value="#{reporteController.reporte.calle}" required="true" label="Calle"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Sector que atiende: "/>
+                                    <p:selectOneMenu id="Sector" filter="true" filterMatchMode="contains" value="#{reporteController.reporte.sectorID}" required="true">
+                                        <f:selectItem itemValue="#{null}" itemLabel="" />
+                                        <f:selectItems value="#{sectorBean.sectores}" var="h" itemLabel="#{h.identificador} - #{h.nombre}" itemValue="#{h.id}"/> 
+                                        <!--<p:ajax listener="#{reporteController.setSector()}"/>-->
+                                    </p:selectOneMenu>
+                                </p:column>                            
+                            </p:row>
+
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Cámara más cercana al incidente: "/>
+                                    <p:selectOneMenu id="Cámara" filter="true" filterMatchMode="contains" value="#{reporteController.reporte.camara.id}" required="true">
+                                        <f:selectItem itemValue="#{null}" itemLabel="" />
+                                        <f:selectItems value="#{camaraBean.camaras}" var="h" itemLabel="#{h.identificador}" itemValue="#{h.id}"/> 
+                                        <!--<p:ajax listener="#{reporteController.getCamera()}" update="cameraDir"/> -->
+                                    </p:selectOneMenu>
+                                </p:column>                            
+                            </p:row>
+
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel id="cameraDir" value="Dirección de la cámara: #{reporteController.reporte.camara.direccion}, Calle: #{reporteController.reporte.camara.direccion.calle}"/>
+                                </p:column>
+                            </p:row>
+
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="FechaHora" value="Fecha y hora: "/>
+                                    <p:calendar id="FechaHora" value="#{reporteController.reporte.fechaHora}" pattern="MM/dd/yyyy HH:mm:ss" required="true" mindate="#{reporteController.currentMinDate()}" maxdate="#{reporteController.currentMaxDate()}" label="Fecha y hora"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid> 
+                    </p:panel>
+                </p:tab>
+                <p:tab title="Denunciante">
+                    <p:panel header="Datos del denunciante">                        
+                        <p:messages />
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="RFC" value="RFC"/>
+                                    <p:inputMask mask="aaaa999999aaaaaa99" value="#{reporteController.reporte.denunciante.rfc}" id="RFC" required="true"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="Nombre" value="Nombre(s)"/>
+                                    <p:inputText id="Nombre" value="#{reporteController.reporte.denunciante.nombre}" required="true"/>
+                                </p:column>                                                             
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="ApellidoP" value="Apellido Paterno"/>
+                                    <p:inputText id="ApellidoP" value="#{reporteController.reporte.denunciante.apellidoPaterno}" required="true" label="Apellido Paterno"/>
+                                </p:column>                                                              
+                            </p:row> 
+
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="ApellidoM" value="Apellido Materno"/>
+                                    <p:inputText id="ApellidoM" value="#{reporteController.reporte.denunciante.apellidoMaterno}" required="true" label="Apellido Materno"/>
+                                </p:column>                                                                
+                            </p:row> 
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="Direccion2" value="Dirección (Ingresar solo Código Postal): "/>
+                                    <p:inputMask mask="99999" id="Direccion2" value="#{reporteController.reporte.denunciante.direccion.codigoPostal}" required="true" label="Direccion del denunciante">
+                                        <p:ajax update="direction2" listener="#{reporteController.validarDireccion2()}" event="keyup"/>
+                                    </p:inputMask>
+                                </p:column>
+                            </p:row> 
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel id="direction2" value="#{reporteController.reporte.denunciante.direccion}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="Calle" value="Calle: "/>
+                                    <p:inputText id="Calle" value="#{reporteController.reporte.denunciante.direccion.calle}" required="true"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="NumeroExterior" value="Número Exterior: "/>
+                                    <p:inputMask mask="999" id="NumeroExterior" value="#{reporteController.reporte.denunciante.direccion.numeroExterior}" required="true" label="Número Exterior"/>
+                                </p:column> 
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel for="NumeroInterior" value="Número Interior: "/>
+                                    <p:inputMask mask="999" id="NumeroInterior" value="#{reporteController.reporte.denunciante.direccion.numeroInterior}"/>
+                                </p:column> 
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:panel header="Firma">
+                                        <p:signature style="width:300px;height:200px"  backgroundColor="#DCDCDC" widgetVar="sig" guideline="true" guidelineOffset="20" required="true" value="#{reporteController.reporte.denunciante.firma}" id="Firma"/>
+                                        <div style="margin:20px">
+                                            <p:commandButton value="Clear" icon="ui-icon-close" type="button" onclick="PF('sig').clear()"/>
+                                        </div>   
+                                    </p:panel>
+                                </p:column>
+                            </p:row>
+
+                        </p:panelGrid>
+                    </p:panel>
+                </p:tab>
+                <p:tab title="Resumen del reporte">
+                    <p:panel header="Corroborar datos del reporte">
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column>
+                                    <strong><p:outputLabel value="Folio: #{reporteController.reporte.folio}"/></strong>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column><p:outputLabel value="Título: #{reporteController.reporte.titulo}"/></p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column><p:outputLabel value="Hecho: #{reporteController.reporte.hecho}"/></p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Dirección del incidente: #{reporteController.reporte.direccion.calle}, #{reporteController.reporte.direccion.colonia}, #{reporteController.reporte.direccion.codigoPostal}, #{reporteController.reporte.direccion.municipio} #{reporteController.reporte.direccion.estado}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Sector que atiende el repote: #{reporteController.reporte.sector}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Cámara más cercana al incidente: #{reporteController.reporte.camara}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Fecha y hora del incidente: "/>
+                                    <h:outputText value="#{reporteController.reporte.fechaHora}">
+                                        <f:convertDateTime pattern="MM/dd/yyyy HH:mm:ss" />
+                                    </h:outputText>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:panel>
+                </p:tab>
+                <p:tab title="Resumen de datos del denunciante">
+                    <p:panel header="Corroborar datos del denunciante: ">
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column>
+                                    <stron>
+                                        <p:outputLabel value="RFC: #{reporteController.reporte.denunciante.rfc}"/>
+                                    </stron>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Nombre completo: #{reporteController.reporte.denunciante}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Dirección: #{reporteController.reporte.denunciante.goodDirection()}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputPanel>
+                                        <h:outputText rendered="#{not empty reporteController.reporte.denunciante.firma}" style="font-size:24px;display:block" value="Firma" />
+                                        <p:signature style="width:300px;height:200px;" value="#{reporteController.reporte.denunciante.firma}" readonly="true"
+                                                     rendered="#{not empty reporteController.reporte.denunciante.firma}" backgroundColor="#eaeaea" color="#03a9f4"/>
+                                    </p:outputPanel>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:commandButton value="Registrar" actionListener="#{reporteController.registrar()}">
+                            <f:param name="reporteID" value="#{reporteController.reporteID}"/>
+                        </p:commandButton>
+                    </p:panel>
+                </p:tab>
+            </p:wizard>
+
+        </h:form>
+
+    </ui:define>
+</ui:composition>
