@@ -5,9 +5,11 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
 import java.util.Date;
 import java.util.List;
+import java.util.UUID;
 import javax.persistence.Basic;
 import javax.persistence.CascadeType;
 import javax.persistence.Column;
@@ -103,6 +105,9 @@ public class Reporte implements Serializable {
     private List<Video> videoList;
 
     public Reporte() {
+        this.denuncianteID = new Denunciante();
+        this.direccionID = new Direccion();
+        this.folio = UUID.randomUUID().toString();
     }
 
     public Reporte(Integer idReporte) {
@@ -275,6 +280,24 @@ public class Reporte implements Serializable {
     @Override
     public String toString() {
         return "com.itesm.Models.Reporte[ idReporte=" + idReporte + " ]";
+    }
+    
+    public void encrypt() throws Exception{
+        Dao d=new Dao();
+        this.folio = d.encrypt(this.folio);
+        this.hecho = d.encrypt(this.hecho);
+        this.titulo = d.encrypt(this.titulo);
+        this.calle = d.encrypt(this.calle);
+        this.denuncianteID.encrypt();
+    }
+    
+    public void decrypt() throws Exception {
+        Dao d = new Dao();
+        this.folio = d.decrypt(this.folio);
+        this.hecho = d.decrypt(this.hecho);
+        this.titulo = d.decrypt(this.titulo);
+        this.calle = d.decrypt(this.calle);
+        this.denuncianteID.decrypt();
     }
     
 }

@@ -160,7 +160,7 @@ public class Sector implements Serializable {
 
     @Override
     public String toString() {
-        return "com.itesm.Models.Sector[ idSector=" + idSector + " ]";
+        return this.identificador+" - "+this.nombre;
     }
     
 }

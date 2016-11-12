@@ -122,7 +122,8 @@ public class Camara implements Serializable {
         this.reporteList = reporteList;
     }
 
-    public Direccion getIdDireccion() {
+    public Direccion getIdDireccion() throws Exception {
+        //this.idDireccion.decrypt();
         return idDireccion;
     }
 
@@ -152,7 +153,7 @@ public class Camara implements Serializable {
 
     @Override
     public String toString() {
-        return "com.itesm.Models.Camara[ idCamara=" + idCamara + " ]";
+        return ""+this.identificador;
     }
     
 }

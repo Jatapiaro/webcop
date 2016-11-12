@@ -5,6 +5,7 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
 import java.util.List;
 import javax.persistence.Basic;
@@ -97,6 +98,7 @@ public class Denunciante implements Serializable {
     private Direccion direccionID;
 
     public Denunciante() {
+        this.direccionID = new Direccion();
     }
 
     public Denunciante(Integer idDenunciante) {
@@ -226,6 +228,28 @@ public class Denunciante implements Serializable {
     @Override
     public String toString() {
         return "com.itesm.Models.Denunciante[ idDenunciante=" + idDenunciante + " ]";
+    }
+    
+    public void encrypt() throws Exception{
+        Dao d = new Dao();
+        this.nombre = d.encrypt(this.nombre);
+        this.apellidoPaterno = d.encrypt(this.apellidoPaterno);
+        this.apellidoMaterno = d.encrypt(this.apellidoMaterno);
+        this.rfc = d.encrypt(this.rfc);
+        this.calle = d.encrypt(this.calle);
+        this.numeroInterior = d.encrypt(this.numeroInterior);
+        this.numeroExterior = d.encrypt(this.numeroExterior);
+    }
+    
+    public void decrypt() throws Exception {
+        Dao d = new Dao();
+        this.nombre = d.decrypt(this.nombre);
+        this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
+        this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
+        this.rfc = d.decrypt(this.rfc);
+        this.calle = d.decrypt(this.calle);
+        this.numeroInterior = d.decrypt(this.numeroInterior);
+        this.numeroExterior = d.decrypt(this.numeroExterior);
     }
     
 }

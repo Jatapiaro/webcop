@@ -42,7 +42,7 @@
                     </p:outputLabel>
                 </p:column>
                 <p:column headerText="Sector que atendio" filterBy="#{reporte.sectorID.identificador}">
-                    <p:outputLabel value="#{reporte.sector}"/>
+                    <p:outputLabel value="#{reporte.sectorID}"/>
                 </p:column>
                 <p:column headerText="Título">
                     <p:outputLabel value="#{reporte.titulo}"/>
@@ -50,9 +50,9 @@
                 <p:column headerText="Hecho">
                     <p:outputLabel value="#{reporte.hecho}"/>
                 </p:column>
-                <!--<p:column>
-                    <p:commandButton value="Ver detalles" actionListener="#{reporteBean.redirectReportePage(reporte.id)}"/>
-                </p:column>-->
+                <p:column>
+                    <p:commandButton value="Ver detalles" actionListener="#{reporteController.redirectToViewPage(reporte.idReporte)}"/>
+                </p:column>
             </p:dataTable>
             <p:commandButton value="Crear reporte" actionListener="#{reporteController.redirectToCreatePage()}"/>
         </h:form>
