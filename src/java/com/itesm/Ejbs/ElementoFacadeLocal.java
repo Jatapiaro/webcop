@@ -32,4 +32,5 @@ public interface ElementoFacadeLocal {
     
     Elemento findByPlaca(String placa);
     
+    Elemento login(String placa,String password);
 }

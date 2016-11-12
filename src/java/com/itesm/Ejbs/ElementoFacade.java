@@ -37,5 +37,14 @@ public class ElementoFacade extends AbstractFacade<Elemento> implements Elemento
         q.setParameter("p", placa);
         return (Elemento) q.getSingleResult();
     }
+
+    @Override
+    public Elemento login(String placa, String password) {
+        Query q = em.createQuery("SELECT e FROM Elemento e WHERE e.placa = :p AND e.password = :pss AND e.activo = :a", Elemento.class);
+        q.setParameter("a", true);
+        q.setParameter("p", placa);
+        q.setParameter("pss", password);
+        return (Elemento) q.getSingleResult(); 
+    }
     
 }
