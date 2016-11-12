@@ -101,7 +101,7 @@
                             </p:row>
                             <p:row>
                                 <p:column>
-                                    <!--<p:commandButton value="Añadir parte informativo" actionListener="#{elementosReporteBean.findOne(elementoReporte.id)}" oncomplete="PF('widgetInformativo').show();" update=":dialogInformativo"/>-->
+                                    <p:commandButton rendered="#{elementoReporte.elementoID.idElemento == sessionController.elemento.idElemento}" value="Añadir parte informativo"/>
                                 </p:column>
                             </p:row>
                         </p:panelGrid>

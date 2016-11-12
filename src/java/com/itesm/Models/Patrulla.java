@@ -22,6 +22,7 @@ import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -73,8 +74,11 @@ public class Patrulla implements Serializable {
     @JoinColumn(name = "sectorID", referencedColumnName = "idSector")
     @ManyToOne(optional = false)
     private Sector sectorID;
+    @Transient
+    private boolean decrypted;
 
     public Patrulla() {
+        this.decrypted = false;
     }
 
     public Patrulla(Integer idPatrulla) {
@@ -173,9 +177,14 @@ public class Patrulla implements Serializable {
     }
 
     public void decrypt() throws Exception {
-        Dao d = new Dao();
-        this.placas = d.decrypt(this.placas);
-        this.marca = d.decrypt(this.marca);
+        if(!this.decrypted){
+            Dao d = new Dao();
+            System.out.println(this.placas + " - - " + this.marca);
+            this.placas = d.decrypt(this.placas);
+            this.marca = d.decrypt(this.marca);
+            System.out.println(this.placas + " - - " + this.marca);
+            this.decrypted = true;
+        }
     }
 
     @Override

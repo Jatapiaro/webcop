@@ -305,4 +305,14 @@ public class Reporte implements Serializable {
         }
     }
     
+    public void decryptList() throws Exception {
+        Dao d = new Dao();
+        this.folio = d.decrypt(this.folio);
+        this.hecho = d.decrypt(this.hecho);
+        this.titulo = d.decrypt(this.titulo);
+        this.calle = d.decrypt(this.calle);
+        this.denuncianteID.decrypt();
+        this.direccionID.decrypt();
+    }
+    
 }

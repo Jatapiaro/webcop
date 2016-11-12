@@ -71,7 +71,7 @@ public class ReporteController implements Serializable{
     public void listar() throws Exception{
         this.reportes=this.reporteEJB.findAll();
         for(Reporte r : reportes){
-            r.decrypt();
+            r.decryptList();
         }
     }
     

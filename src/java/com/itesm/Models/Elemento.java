@@ -22,6 +22,7 @@ import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -90,8 +91,11 @@ public class Elemento implements Serializable {
     private Sector sectorID;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "elementoID")
     private List<ElementoReporte> elementoReporteList;
+    @Transient 
+    private boolean decrypted;
 
     public Elemento() {
+        this.decrypted = false;
     }
 
     public Elemento(Integer idElemento) {
@@ -229,14 +233,27 @@ public class Elemento implements Serializable {
     }
 
     public void decrypt() throws Exception {
-        Dao d = new Dao();
-        this.nombre = d.decrypt(this.nombre);
-        this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
-        this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
+        if(!this.decrypted){
+            Dao d = new Dao();
+            this.nombre = d.decrypt(this.nombre);
+            this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
+            this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
+            this.decrypted = true;
+        }
     }
     
     public String nombreCompleto(){
         return this.nombre+" "+this.apellidoPaterno+" "+this.apellidoMaterno;
+    }
+    
+    public String nivelDeAccesoString(){
+        if(this.nivelAcceso == 0){
+            return "Policia";
+        }else if(this.nivelAcceso == 1){
+            return "Personal del Ministerio Público";
+        }else{
+            return "Administrador";
+        }
     }
     
 }
