@@ -30,4 +30,6 @@ public interface ElementoFacadeLocal {
 
     int count();
     
+    Elemento findByPlaca(String placa);
+    
 }

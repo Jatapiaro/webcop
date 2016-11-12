@@ -298,6 +298,11 @@ public class Reporte implements Serializable {
         this.titulo = d.decrypt(this.titulo);
         this.calle = d.decrypt(this.calle);
         this.denuncianteID.decrypt();
+        this.direccionID.decrypt();
+        for(ElementoReporte er : this.getElementoReporteList()){
+            er.getElementoID().decrypt();
+            er.getPatrullaID().decrypt();
+        }
     }
     
 }

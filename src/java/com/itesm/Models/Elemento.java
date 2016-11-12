@@ -212,7 +212,12 @@ public class Elemento implements Serializable {
 
     @Override
     public String toString() {
-        return "com.itesm.Models.Elemento[ idElemento=" + idElemento + " ]";
+        String s = this.placa+" - "+this.nombreCompleto();
+        if(s.equals("null - null null null")){
+            return "";
+        }else{
+            return s;
+        }
     }
     
     public void encrypt() throws Exception {
@@ -228,6 +233,10 @@ public class Elemento implements Serializable {
         this.nombre = d.decrypt(this.nombre);
         this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
         this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
+    }
+    
+    public String nombreCompleto(){
+        return this.nombre+" "+this.apellidoPaterno+" "+this.apellidoMaterno;
     }
     
 }

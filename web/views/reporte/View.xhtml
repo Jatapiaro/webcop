@@ -28,7 +28,128 @@
             <f:event type="preRenderView" listener="#{reporteController.loadReporte()}"/>
         </f:metadata>
         
-        <p:outputLabel value="#{reporteController.reporte.folio}"/>
+        <p:fieldset legend="Reporte: #{reporteController.reporte.folio}">
+            <p:panelGrid>
+                <p:panelGrid>
+                    <p:row>
+                        <p:column>
+                            <strong><p:outputLabel value="Folio: #{reporteController.reporte.folio}"/></strong>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column><p:outputLabel value="Título: #{reporteController.reporte.titulo}"/></p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column><p:outputLabel value="Hecho: #{reporteController.reporte.hecho}"/></p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Dirección del incidente: #{reporteController.reporte.calle}, #{reporteController.reporte.direccionID.colonia}, #{reporteController.reporte.direccionID.codigoPostal}, #{reporteController.reporte.direccionID.municipio} - #{reporteController.reporte.direccionID.estado}"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Sector que atiende el reporte: #{reporteController.reporte.sectorID}"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Cámara más cercana al incidente: #{reporteController.reporte.camaraID}"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Fecha y hora del incidente: "/>
+                            <h:outputText value="#{reporteController.reporte.fechaHora}">
+                                <f:convertDateTime pattern="dd/MM/yyyy HH:mm" />
+                            </h:outputText>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>                
+            </p:panelGrid>
+        </p:fieldset>
+        <p:accordionPanel id="accordion">
+            <p:tab id="ElementosReporte" title="Elementos policiales involucrados">
+                <p:tabView id="policias" value="#{reporteController.reporte.elementoReporteList}" var="elementoReporte">
+                    <p:tab title="Elemento ##{elementoReporte.elementoID.placa}">
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Nombre del elemento: #{elementoReporte.elementoID.nombreCompleto()}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Sector al que pertenece: #{elementoReporte.elementoID.sectorID}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Patrulla que tenía asignada: #{elementoReporte.patrullaID}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel rendered="#{elementoReporte.contesto eq 'false'}" value="Parte informativo: "/>
+                                    <strong><p:outputLabel rendered="#{elementoReporte.contesto eq 'false'}" value=" El elemento aún no llena su parte informativo"/></strong>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel rendered="#{elementoReporte.contesto}" value="Parte informativo: #{elementoReporte.parteInformativo}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <!--<p:commandButton value="Añadir parte informativo" actionListener="#{elementosReporteBean.findOne(elementoReporte.id)}" oncomplete="PF('widgetInformativo').show();" update=":dialogInformativo"/>-->
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:tab>
+                </p:tabView>
+                <h:form>
+                    <p:commandButton value="Agregar elemento" oncomplete="PF('widgetElementos').show();" update=":dialogElementos"/>
+                </h:form>
+            </p:tab>
+        </p:accordionPanel>
+        
+        
+        <p:dialog header="Agregar elemento policial" widgetVar="widgetElementos" id="dialogElementos" modal="true">
+            <p:messages id="ems" autoUpdate="true"/>
+            <h:form>
+                
+                <p:panelGrid>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel for="Placa" value="Placa del elemento: "/>
+                            <p:inputMask id="Placa" mask="999999" value="#{reporteController.elementoReporte.elementoID.placa}" required="true">
+                                <p:ajax update="ems elemento" listener="#{reporteController.buscarElemento()}" event="keyup"/>
+                            </p:inputMask>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel id="elemento" value="#{reporteController.elementoReporte.elementoID}"/>
+                        </p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel for="placasP" value="Placas de la patrulla en la que se movilizó: "/>
+                            <p:inputMask id="placasP" mask="a99-99" value="#{reporteController.elementoReporte.patrullaID.placas}" required="true" label="Placas de la patrulla">
+                                <p:ajax update="patrulla" listener="#{reporteController.buscarPatrulla()}" event="keyup"/>
+                            </p:inputMask>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel id="patrulla" value="#{reporteController.elementoReporte.patrullaID}"/>
+                        </p:column>
+                    </p:row>                    
+                </p:panelGrid>
+                <p:commandButton value="Registrar" actionListener="#{reporteController.aniadirElementoReporte()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetElementos').hide();" update=":accordion:policias"/>
+            </h:form>
+        </p:dialog>
 
     </ui:define>
 </ui:composition>

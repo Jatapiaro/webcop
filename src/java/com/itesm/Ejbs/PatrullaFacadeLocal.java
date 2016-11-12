@@ -30,4 +30,6 @@ public interface PatrullaFacadeLocal {
 
     int count();
     
+    Patrulla findByPlacas(String placas);
+    
 }

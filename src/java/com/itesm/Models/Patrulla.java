@@ -180,7 +180,12 @@ public class Patrulla implements Serializable {
 
     @Override
     public String toString() {
-        return "com.itesm.Models.Patrulla[ idPatrulla=" + idPatrulla + " ]";
+        String s = this.placas+" - "+this.marca+" "+this.modelo;
+        if(s.equals("null - null null")){
+            return "";
+        }else{
+            return s;
+        }
     }
     
 }

@@ -60,6 +60,8 @@ public class ElementoReporte implements Serializable {
     private Patrulla patrullaID;
 
     public ElementoReporte() {
+        this.elementoID = new Elemento();
+        this.patrullaID = new Patrulla();
     }
 
     public ElementoReporte(Integer idElementoReporte) {

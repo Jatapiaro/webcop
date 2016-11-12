@@ -5,10 +5,17 @@
  */
 package com.itesm.Controllers;
 
+import com.itesm.Dao.Dao;
 import com.itesm.Ejbs.DenuncianteFacadeLocal;
 import com.itesm.Ejbs.DireccionFacadeLocal;
+import com.itesm.Ejbs.ElementoFacadeLocal;
+import com.itesm.Ejbs.ElementoReporteFacadeLocal;
+import com.itesm.Ejbs.PatrullaFacadeLocal;
 import com.itesm.Ejbs.ReporteFacadeLocal;
 import com.itesm.Models.Direccion;
+import com.itesm.Models.Elemento;
+import com.itesm.Models.ElementoReporte;
+import com.itesm.Models.Patrulla;
 import com.itesm.Models.Reporte;
 import java.io.IOException;
 import java.io.Serializable;
@@ -37,6 +44,7 @@ public class ReporteController implements Serializable{
     private ReporteFacadeLocal reporteEJB;
     private Reporte reporte;
     private List<Reporte> reportes;
+    private ElementoReporte elementoReporte;
 
     @EJB
     private DireccionFacadeLocal direccionEJB;
@@ -44,10 +52,20 @@ public class ReporteController implements Serializable{
     @EJB
     private DenuncianteFacadeLocal denuncianteEJB;
     
+    @EJB
+    private ElementoFacadeLocal elementoEJB;
+    
+    @EJB
+    private PatrullaFacadeLocal patrullaEJB;
+    
+    @EJB
+    private ElementoReporteFacadeLocal elementoReporteEJB;
+    
     @PostConstruct
     public void init() {
         this.reporte = new Reporte();
         this.reportes = new ArrayList<Reporte>();
+        this.elementoReporte = new ElementoReporte();
     }
     
     public void listar() throws Exception{
@@ -62,9 +80,6 @@ public class ReporteController implements Serializable{
         this.denuncianteEJB.create(this.reporte.getDenuncianteID());
         this.reporteEJB.create(reporte);
         this.redirectToViewPage(this.reporte.getIdReporte());
-        /*
-        *Redirect to reporte view
-        */
     }
 
     /**
@@ -148,6 +163,47 @@ public class ReporteController implements Serializable{
     public void redirectToCreatePage() throws IOException{
         String contextPath = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
         FacesContext.getCurrentInstance().getExternalContext().redirect(contextPath + "/faces/views/reporte/Create.xhtml");
+    }
+
+    /**
+     * @return the elementoReporte
+     */
+    public ElementoReporte getElementoReporte() {
+        return elementoReporte;
+    }
+
+    /**
+     * @param elementoReporte the elementoReporte to set
+     */
+    public void setElementoReporte(ElementoReporte elementoReporte) {
+        this.elementoReporte = elementoReporte;
+    }
+    
+    public void aniadirElementoReporte() throws Exception{
+        this.reporte.encrypt();
+        this.elementoReporte.setReporteID(this.reporte);
+        this.reporte.getElementoReporteList().add(elementoReporte);
+        this.elementoReporteEJB.create(elementoReporte);
+        this.reporteEJB.edit(reporte);
+        this.elementoReporte = null;
+        this.elementoReporte = new ElementoReporte();
+        //this.reporte.decrypt();
+    }
+    
+    public void buscarElemento() throws Exception{
+        String placa = this.elementoReporte.getElementoID().getPlaca();
+        Elemento e = this.elementoEJB.findByPlaca(placa);
+        e.decrypt();
+        this.elementoReporte.setElementoID(e);
+    }
+    
+    public void buscarPatrulla() throws Exception {
+        String placas = this.elementoReporte.getPatrullaID().getPlacas();
+        Dao d = new Dao();
+        placas = d.encrypt(placas);
+        Patrulla p = this.patrullaEJB.findByPlacas(placas);
+        p.decrypt();
+        this.elementoReporte.setPatrullaID(p);
     }
     
     

@@ -9,6 +9,7 @@ import com.itesm.Models.Elemento;
 import javax.ejb.Stateless;
 import javax.persistence.EntityManager;
 import javax.persistence.PersistenceContext;
+import javax.persistence.Query;
 
 /**
  *
@@ -27,6 +28,14 @@ public class ElementoFacade extends AbstractFacade<Elemento> implements Elemento
 
     public ElementoFacade() {
         super(Elemento.class);
+    }
+
+    @Override
+    public Elemento findByPlaca(String placa) {        
+        Query q = em.createQuery("SELECT e FROM Elemento e WHERE e.placa = :p AND e.activo = :a", Elemento.class);
+        q.setParameter("a", true);
+        q.setParameter("p", placa);
+        return (Elemento) q.getSingleResult();
     }
     
 }
