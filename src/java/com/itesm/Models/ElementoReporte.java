@@ -5,6 +5,7 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -18,6 +19,7 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -58,10 +60,13 @@ public class ElementoReporte implements Serializable {
     @JoinColumn(name = "patrullaID", referencedColumnName = "idPatrulla")
     @ManyToOne(optional = false)
     private Patrulla patrullaID;
+    @Transient
+    private boolean decrypted;
 
     public ElementoReporte() {
         this.elementoID = new Elemento();
         this.patrullaID = new Patrulla();
+        this.decrypted = false;
     }
 
     public ElementoReporte(Integer idElementoReporte) {
@@ -144,6 +149,19 @@ public class ElementoReporte implements Serializable {
     @Override
     public String toString() {
         return "com.itesm.Models.ElementoReporte[ idElementoReporte=" + idElementoReporte + " ]";
+    }
+    
+    public void encrypt() throws Exception{
+        Dao d = new Dao();
+        this.parteInformativo = d.encrypt(this.parteInformativo); 
+    }
+    
+    public void decrypt() throws Exception{
+        if(!this.decrypted && this.parteInformativo!=null){
+            Dao d =  new Dao();
+            this.parteInformativo = d.decrypt(this.parteInformativo);
+            this.decrypted = true;
+        }
     }
     
 }

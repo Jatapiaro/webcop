@@ -181,6 +181,7 @@ public class ReporteController implements Serializable{
     
     public void aniadirElementoReporte() throws Exception{
         this.reporte.encrypt();
+        this.elementoReporte.setContesto(false);
         this.elementoReporte.setReporteID(this.reporte);
         this.reporte.getElementoReporteList().add(elementoReporte);
         this.elementoReporteEJB.create(elementoReporte);
@@ -204,6 +205,29 @@ public class ReporteController implements Serializable{
         Patrulla p = this.patrullaEJB.findByPlacas(placas);
         p.decrypt();
         this.elementoReporte.setPatrullaID(p);
+    }
+    
+    public void buscarElementoReporte(int id){
+        for(ElementoReporte e : this.reporte.getElementoReporteList()){
+            if(e.getIdElementoReporte().intValue() == id){
+                this.elementoReporte = e;
+                break;
+            }
+        }
+    }
+    
+    public void agregarParteInformativo() throws Exception{
+        this.elementoReporte.setContesto(true);
+        this.elementoReporte.encrypt();
+        this.elementoReporteEJB.edit(elementoReporte);
+        /*for (ElementoReporte e : this.reporte.getElementoReporteList()) {
+            if (e.getIdElementoReporte().equals(elementoReporte.getElementoID())) {
+                
+            }
+        }*/
+        //this.elementoReporte.decrypt();
+        this.elementoReporte = null;
+        this.elementoReporte = new ElementoReporte();
     }
     
     

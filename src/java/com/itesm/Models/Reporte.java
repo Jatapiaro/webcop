@@ -302,6 +302,7 @@ public class Reporte implements Serializable {
         for(ElementoReporte er : this.getElementoReporteList()){
             er.getElementoID().decrypt();
             er.getPatrullaID().decrypt();
+            er.decrypt();
         }
     }
     

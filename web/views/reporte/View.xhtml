@@ -101,7 +101,7 @@
                             </p:row>
                             <p:row>
                                 <p:column>
-                                    <p:commandButton rendered="#{elementoReporte.elementoID.idElemento == sessionController.elemento.idElemento}" value="Añadir parte informativo"/>
+                                    <p:commandButton rendered="#{elementoReporte.elementoID.idElemento == sessionController.elemento.idElemento and !elementoReporte.contesto}" value="Añadir parte informativo" actionListener="#{reporteController.buscarElementoReporte(elementoReporte.idElementoReporte)}" oncomplete="PF('widgetInformativo').show();" update=":dialogInformativo"/>
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
@@ -148,6 +148,39 @@
                     </p:row>                    
                 </p:panelGrid>
                 <p:commandButton value="Registrar" actionListener="#{reporteController.aniadirElementoReporte()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetElementos').hide();" update=":accordion:policias"/>
+            </h:form>
+        </p:dialog>
+        
+        <p:dialog header="Parte informativo" widgetVar="widgetInformativo" id="dialogInformativo" modal="true">
+            <h:form>
+                <p:messages autoUpdate="true"/>
+                <p:panelGrid>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Placa: #{reporteController.elementoReporte.elementoID.placa}"/>
+                        </p:column>
+                    </p:row>                     
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Policia: #{reporteController.elementoReporte.elementoID.nombreCompleto()}"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <strong><p:outputLabel for="info" value="Redacta tu reporte informativo"/></strong>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:inputTextarea id="info" cols="50" value="#{reporteController.elementoReporte.parteInformativo}" required="true" label="Reporte informativo"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:commandButton value="Registrar reporte" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetInformativo').hide();" update=":accordion:policias" actionListener="#{reporteController.agregarParteInformativo()}"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
             </h:form>
         </p:dialog>
 
