@@ -36,6 +36,7 @@ import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
+import javax.servlet.http.Part;
 
 /**
  *
@@ -51,7 +52,9 @@ public class ReporteController implements Serializable{
     private List<Reporte> reportes;
     private ElementoReporte elementoReporte;
     private InfractorReporte infractorReporte;
-    private List<String> delitos; 
+    private List<String> delitos;
+    private Part file;
+    private boolean uploaded = false;
 
     @EJB
     private DireccionFacadeLocal direccionEJB;
@@ -331,18 +334,42 @@ public class ReporteController implements Serializable{
         this.infractorReporte =  null;
         this.infractorReporte = new InfractorReporte();
     }
+    
+    public void encontrarDetenidoParaFoto(Object id) throws Exception{
+        this.uploaded = false;
+        this.infractorReporte = this.infractorReporteEJB.find(id);
+        this.infractorReporte.decrypt();
+    }
 
-    /*public void subirImagenDetenido(Integer id) throws Exception{
-        for(InfractorReporte ir : this.reporte.getInfractorReporteList()){
-            if(ir.getIdInfractorReporte().equals(id)){
-                if(ir.getFile() != null){
-                    UploadImageHelper u = new UploadImageHelper();
-                    u.processUpload(ir.getFile());
-                    break;
-                }
-                System.out.println("Entro");
+    public void subirImagenDetenido() throws Exception{
+        if(this.uploaded == false && this.infractorReporte.getFile()!=null){
+            UploadImageHelper u = new UploadImageHelper();
+            if(this.infractorReporte.getHasImage()){
+                u.deleteFile(this.infractorReporte.getImagen());
             }
+            String s = u.processUpload(this.infractorReporte.getFile());
+            this.uploaded = true;
+            this.infractorReporte.setHasImage(true);
+            this.infractorReporte.setImagen(s);
+            this.infractorReporte.encrypt();
+            this.infractorReporteEJB.edit(infractorReporte);
+            this.infractorReporte = null;
+            this.infractorReporte = new InfractorReporte();
         }
-    }*/
+    }
+
+    /**
+     * @return the file
+     */
+    public Part getFile() {
+        return file;
+    }
+
+    /**
+     * @param file the file to set
+     */
+    public void setFile(Part file) {
+        this.file = file;
+    }
     
 }

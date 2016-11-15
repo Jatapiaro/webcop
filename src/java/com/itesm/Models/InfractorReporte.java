@@ -79,6 +79,7 @@ public class InfractorReporte implements Serializable {
         this.decrypted = false;
         this.infractorID = new Infractor();
         this.direccionID = new Direccion();
+        this.imagen = null;
     }
 
     public InfractorReporte(Integer idInfractorReporte) {

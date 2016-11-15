@@ -117,8 +117,11 @@
                     <p:tab title="#{infractor.infractorID}">
                         <p:panelGrid>
                             <p:row>
-                                <p:column><p:outputLabel value="Fecha de nacimiento: #{infractor.infractorID.fechaNacimiento}"/>
-                                    <p:outputLabel value=" - Edad: #{infractor.infractorID.edad}"/></p:column>
+                                <p:column>
+                                    <p:outputLabel value="Fecha de nacimiento: #{infractor.infractorID.fechaNacimiento}">
+                                        <f:convertDateTime pattern="d-M-yyyy" />
+                                    </p:outputLabel>
+                                <p:outputLabel value=" - Edad: #{infractor.infractorID.edad}"/></p:column>
                             </p:row>
                             <p:row>
                                 <p:column><p:outputLabel value="Género: #{infractor.infractorID.genero}"/></p:column>
@@ -137,17 +140,14 @@
                             </p:row>
                             <p:row>
                                 <p:column>
-                                    <h:form enctype="multipart/form-data">
-                                        <!--<h:inputFile id="file" value="#{infractor.file}"/>
-                                        <h:commandButton value="Subir imagen" actionListener="#{reporteController.subirImagenDetenido(infractor.idInfractorReporte)}"/>-->
+                                    <h:form>
+                                        <p:commandButton rendered="#{!infractor.hasImage}" value="Agregar foto del detenido" oncomplete="PF('widgetInfractorFoto').show();" update=":dialogInfractorFoto" actionListener="#{reporteController.encontrarDetenidoParaFoto(infractor.idInfractorReporte)}"/>
                                     </h:form>
                                 </p:column>
                             </p:row>
                             <p:row>
                                 <p:column>
-                                    <h:form>
-                                        <!--<p:commandButton rendered="#{infractor.hasImage}" value="Ver imagen" actionListener="#{infractoresReporteBean.verImagen(infractor.id)}" ajax="false"/>-->
-                                    </h:form>
+                                    <p:graphicImage width="500px" height="300px" rendered="#{infractor.hasImage}" library="imagenes" name="#{infractor.imagen}"/>
                                 </p:column>
                             </p:row>
                         </p:panelGrid>
@@ -278,5 +278,15 @@
             </h:form>
         </p:dialog>
 
+        <p:dialog header="Agregar foto de: #{reporteController.infractorReporte.infractorID}" widgetVar="widgetInfractorFoto" id="dialogInfractorFoto" modal="true">
+            <h:form enctype="multipart/form-data">
+                <p:messages autoUpdate="true"/>
+                <p:panelGrid>  
+                    <h:inputFile id="file" value="#{reporteController.infractorReporte.file}"/>
+                    <h:commandButton value="Subir imagen" actionListener="#{reporteController.subirImagenDetenido()}"/>
+                </p:panelGrid>
+            </h:form>
+        </p:dialog>
+        
     </ui:define>
 </ui:composition>
