@@ -111,6 +111,53 @@
                     <p:commandButton value="Agregar elemento" oncomplete="PF('widgetElementos').show();" update=":dialogElementos"/>
                 </h:form>
             </p:tab>
+            
+            <p:tab id="Infractores" title="Detenidos / Presuntos responsables">
+                <p:tabView id="InfractoresTab" value="#{reporteController.reporte.infractorReporteList}" var="infractor">
+                    <p:tab title="#{infractor.infractorID}">
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column><p:outputLabel value="Fecha de nacimiento: #{infractor.infractorID.fechaNacimiento}"/>
+                                    <p:outputLabel value=" - Edad: #{infractor.infractorID.edad}"/></p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column><p:outputLabel value="Género: #{infractor.infractorID.genero}"/></p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column><p:outputLabel value="Nivel de educación: #{infractor.infractorID.nivelEducacion}"/></p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column><p:outputLabel value="Religión: #{infractor.infractorID.religion}"/></p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column><p:outputLabel value="Etnia: #{infractor.infractorID.etnia}"/></p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column><p:outputLabel value="Delitos por los que se detuvo: #{infractor.delitos}"/></p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <h:form enctype="multipart/form-data">
+                                        <!--<h:inputFile id="file" value="#{infractor.file}"/>
+                                        <h:commandButton value="Subir imagen" actionListener="#{reporteController.subirImagenDetenido(infractor.idInfractorReporte)}"/>-->
+                                    </h:form>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <h:form>
+                                        <!--<p:commandButton rendered="#{infractor.hasImage}" value="Ver imagen" actionListener="#{infractoresReporteBean.verImagen(infractor.id)}" ajax="false"/>-->
+                                    </h:form>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:tab>
+                </p:tabView>
+                <h:form>
+                    <p:commandButton value="Agregar detenido" oncomplete="PF('widgetInfractor').show();" update=":dialogInfractor"/>      
+                </h:form>
+            </p:tab>
+            
         </p:accordionPanel>
         
         
@@ -181,6 +228,53 @@
                         </p:column>
                     </p:row>
                 </p:panelGrid>
+            </h:form>
+        </p:dialog>
+        
+        
+        <p:dialog header="Agregar detenido" widgetVar="widgetInfractor" id="dialogInfractor" modal="true">
+            <h:form>
+                <p:messages autoUpdate="true"/>
+                <p:panelGrid>                    
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel for="RFC" value="Ingresa el RFC del detenido: "/>
+                            <p:inputMask id="RFC" mask="aaaa999999" value="#{reporteController.infractorReporte.infractorID.rfc}" required="true">
+                                <p:ajax update="infractorN" listener="#{reporteController.buscarInfractor()}" event="keyup"/>
+                            </p:inputMask>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <strong><p:outputLabel id="infractorN" value="Detenido: #{reporteController.infractorReporte.infractorID}"/></strong>
+                        </p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel for="Dirección" value="Ingresa el CP del detenido: "/>
+                            <p:inputMask id="Dirección" mask="99999" value="#{reporteController.infractorReporte.direccionID.codigoPostal}" required="true">
+                                <p:ajax update="direccionN" listener="#{reporteController.validarDireccion3()}" event="keyup"/>
+                            </p:inputMask>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel id="direccionN" value="Dirección del detenido: #{reporteController.infractorReporte.direccionID}"/>
+                        </p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column>
+                            <p:selectCheckboxMenu id="menu" value="#{reporteController.infractorReporte.delitosSeleccionados}" label="Delitos"
+                                                  filter="true" filterMatchMode="startsWith" panelStyle="width:500px" required="true">
+                                <f:selectItems value="#{reporteController.delitos}" />
+                            </p:selectCheckboxMenu>                            
+                        </p:column>
+                    </p:row>
+
+                </p:panelGrid>
+                <p:commandButton value="Registrar detenido" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetInfractor').hide();" update="accordion:InfractoresTab" actionListener="#{reporteController.agregarInfractorReporte()}"/>
             </h:form>
         </p:dialog>
 

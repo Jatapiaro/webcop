@@ -30,4 +30,7 @@ public interface InfractorFacadeLocal {
 
     int count();
     
+    Infractor findByRfc(String rfc);
+    
+    
 }

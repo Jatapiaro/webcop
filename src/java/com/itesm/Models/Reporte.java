@@ -289,6 +289,15 @@ public class Reporte implements Serializable {
         this.titulo = d.encrypt(this.titulo);
         this.calle = d.encrypt(this.calle);
         this.denuncianteID.encrypt();
+        for(ElementoReporte er : this.elementoReporteList){
+            er.getElementoID().encrypt();
+            er.getPatrullaID().encrypt();
+            er.encrypt();
+        }
+        for (InfractorReporte ir : this.infractorReporteList) {
+            ir.encrypt();
+        }
+        
     }
     
     public void decrypt() throws Exception {
@@ -303,6 +312,9 @@ public class Reporte implements Serializable {
             er.getElementoID().decrypt();
             er.getPatrullaID().decrypt();
             er.decrypt();
+        }
+        for(InfractorReporte ir : this.infractorReporteList){
+            ir.decrypt();
         }
     }
     

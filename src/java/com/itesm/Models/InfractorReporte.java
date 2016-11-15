@@ -5,7 +5,9 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
+import java.util.List;
 import javax.persistence.Basic;
 import javax.persistence.Column;
 import javax.persistence.Entity;
@@ -18,6 +20,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+import javax.servlet.http.Part;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -62,10 +66,19 @@ public class InfractorReporte implements Serializable {
     @ManyToOne(optional = false)
     private Reporte reporteID;
     @JoinColumn(name = "direccionID", referencedColumnName = "codigoPostal")
-    @ManyToOne(optional = false)
+    @ManyToOne(optional = true)
     private Direccion direccionID;
+    @Transient
+    private List<String> delitosSeleccionados;
+    @Transient 
+    private boolean decrypted;
+    @Transient 
+    private Part file;
 
     public InfractorReporte() {
+        this.decrypted = false;
+        this.infractorID = new Infractor();
+        this.direccionID = new Direccion();
     }
 
     public InfractorReporte(Integer idInfractorReporte) {
@@ -157,6 +170,57 @@ public class InfractorReporte implements Serializable {
     @Override
     public String toString() {
         return "com.itesm.Models.InfractorReporte[ idInfractorReporte=" + idInfractorReporte + " ]";
+    }
+
+    /**
+     * @return the delitosSeleccionados
+     */
+    public List<String> getDelitosSeleccionados() {
+        return delitosSeleccionados;
+    }
+
+    /**
+     * @param delitosSeleccionados the delitosSeleccionados to set
+     */
+    public void setDelitosSeleccionados(List<String> delitosSeleccionados) {
+        this.delitosSeleccionados = delitosSeleccionados;
+    }
+    
+    public void makeDelitosString(){
+        String s = "";
+        for(String st : this.delitosSeleccionados){
+            s+=st;
+        }
+        this.delitos = s;
+    }
+    
+    public void encrypt() throws Exception{
+        Dao d = new Dao();
+        this.delitos = d.encrypt(this.delitos);
+        this.infractorID.encrypt();
+    }
+    
+    public void decrypt() throws Exception {
+        if(!decrypted){
+            Dao d = new Dao();
+            this.delitos = d.decrypt(this.delitos);
+            this.infractorID.decrypt();
+            this.decrypted = true;
+        }
+    }
+
+    /**
+     * @return the file
+     */
+    public Part getFile() {
+        return file;
+    }
+
+    /**
+     * @param file the file to set
+     */
+    public void setFile(Part file) {
+        this.file = file;
     }
     
 }

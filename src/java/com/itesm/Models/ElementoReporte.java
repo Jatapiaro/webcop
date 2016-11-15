@@ -152,8 +152,10 @@ public class ElementoReporte implements Serializable {
     }
     
     public void encrypt() throws Exception{
-        Dao d = new Dao();
-        this.parteInformativo = d.encrypt(this.parteInformativo); 
+        if(this.parteInformativo != null){
+            Dao d = new Dao();
+            this.parteInformativo = d.encrypt(this.parteInformativo);
+        }
     }
     
     public void decrypt() throws Exception{

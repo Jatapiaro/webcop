@@ -23,6 +23,7 @@ import javax.persistence.OneToMany;
 import javax.persistence.Table;
 import javax.persistence.Temporal;
 import javax.persistence.TemporalType;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -102,8 +103,11 @@ public class Infractor implements Serializable {
     private Date fechaNacimiento;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "infractorID")
     private List<InfractorReporte> infractorReporteList;
+    @Transient
+    private boolean decrypted;
 
     public Infractor() {
+        this.decrypted = false;
     }
 
     public Infractor(Integer idInfractor) {
@@ -234,7 +238,7 @@ public class Infractor implements Serializable {
 
     @Override
     public String toString() {
-        return "com.itesm.Models.Infractor[ idInfractor=" + idInfractor + " ]";
+        return this.rfc+" - "+this.nombre+" "+this.apellidoPaterno+" "+this.apellidoMaterno;
     }
     
     public int getEdad() {
@@ -251,13 +255,35 @@ public class Infractor implements Serializable {
         this.apellidoPaterno = d.encrypt(this.apellidoPaterno);
         this.rfc = d.encrypt(this.rfc);
     }
+    
+    public void encryptRfc() throws Exception{
+        Dao d = new Dao();
+        this.rfc = d.encrypt(this.rfc);
+    }
 
     public void decrypt() throws Exception {
-        Dao d = new Dao();
-        this.nombre = d.decrypt(this.nombre);
-        this.rfc = d.decrypt(this.rfc);
-        this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
-        this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
+        if(!this.isDecrypted()){
+            Dao d = new Dao();
+            this.nombre = d.decrypt(this.nombre);
+            this.rfc = d.decrypt(this.rfc);
+            this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
+            this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
+            this.setDecrypted(true);
+        }
+    }
+
+    /**
+     * @return the decrypted
+     */
+    public boolean isDecrypted() {
+        return decrypted;
+    }
+
+    /**
+     * @param decrypted the decrypted to set
+     */
+    public void setDecrypted(boolean decrypted) {
+        this.decrypted = decrypted;
     }
     
     

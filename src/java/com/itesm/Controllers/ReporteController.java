@@ -10,11 +10,16 @@ import com.itesm.Ejbs.DenuncianteFacadeLocal;
 import com.itesm.Ejbs.DireccionFacadeLocal;
 import com.itesm.Ejbs.ElementoFacadeLocal;
 import com.itesm.Ejbs.ElementoReporteFacadeLocal;
+import com.itesm.Ejbs.InfractorFacadeLocal;
+import com.itesm.Ejbs.InfractorReporteFacadeLocal;
 import com.itesm.Ejbs.PatrullaFacadeLocal;
 import com.itesm.Ejbs.ReporteFacadeLocal;
+import com.itesm.Helpers.UploadImageHelper;
 import com.itesm.Models.Direccion;
 import com.itesm.Models.Elemento;
 import com.itesm.Models.ElementoReporte;
+import com.itesm.Models.Infractor;
+import com.itesm.Models.InfractorReporte;
 import com.itesm.Models.Patrulla;
 import com.itesm.Models.Reporte;
 import java.io.IOException;
@@ -45,6 +50,8 @@ public class ReporteController implements Serializable{
     private Reporte reporte;
     private List<Reporte> reportes;
     private ElementoReporte elementoReporte;
+    private InfractorReporte infractorReporte;
+    private List<String> delitos; 
 
     @EJB
     private DireccionFacadeLocal direccionEJB;
@@ -61,11 +68,57 @@ public class ReporteController implements Serializable{
     @EJB
     private ElementoReporteFacadeLocal elementoReporteEJB;
     
+    @EJB
+    private InfractorReporteFacadeLocal infractorReporteEJB;
+    
+    @EJB
+    private InfractorFacadeLocal infractorEJB;
+    
     @PostConstruct
     public void init() {
         this.reporte = new Reporte();
         this.reportes = new ArrayList<Reporte>();
         this.elementoReporte = new ElementoReporte();
+        this.infractorReporte = new InfractorReporte();
+        this.setDelitos(new ArrayList<String>());
+        setDelitos(new ArrayList<String>());
+        getDelitos().add("Homicidio Doloso");
+        getDelitos().add("Homicidio Imprudente");
+        getDelitos().add("Asesinato");
+        getDelitos().add("Auxilio e inducción al suicidio");
+        getDelitos().add("Aborto doloso");
+        getDelitos().add("Aborto imprudente");
+        getDelitos().add("Concepto de lesión");
+        getDelitos().add("Consentimiento en las lesiones");
+        getDelitos().add("Maltrato Singular");
+        getDelitos().add("Particiàción en riña tumultaria");
+        getDelitos().add("Tráfico ilegal de órganos");
+        getDelitos().add("Detenciones ilegales y secuestros");
+        getDelitos().add("Delitos de amenazas");
+        getDelitos().add("Delitos de coacciones");
+        getDelitos().add("Tortura y otros delitos contra la integridad moral");
+        getDelitos().add("Trata de seres humanos");
+        getDelitos().add("Agresiones sexuales");
+        getDelitos().add("Abusos sexuales");
+        getDelitos().add("Agresiones y abusos a menores de 13 años");
+        getDelitos().add("Acoso sexual");
+        getDelitos().add("Exhibiciones y provocación sexual");
+        getDelitos().add("Allanamiento de morada");
+        getDelitos().add("Robo");
+        getDelitos().add("Extorsion");
+        getDelitos().add("Estafa");
+        getDelitos().add("Daños");
+        getDelitos().add("Alzamiento de bienes");
+        getDelitos().add("Tráfico de drogas");
+        getDelitos().add("Conducir a exceso de velocidad");
+        getDelitos().add("Conducir bajo influencia de tóxicos");
+        getDelitos().add("Abandono de familia");
+        getDelitos().add("Explotación de menores");
+        getDelitos().add("Incumplimiento de deberes económicos");
+        getDelitos().add("Falsificación de moneda");
+        getDelitos().add("Tráfico de influencias");
+        getDelitos().add("Encubrimiento");
+        java.util.Collections.sort(getDelitos());
     }
     
     public void listar() throws Exception{
@@ -220,18 +273,76 @@ public class ReporteController implements Serializable{
         this.elementoReporte.setContesto(true);
         this.elementoReporte.encrypt();
         this.elementoReporteEJB.edit(elementoReporte);
-        /*for (ElementoReporte e : this.reporte.getElementoReporteList()) {
-            if (e.getIdElementoReporte().equals(elementoReporte.getElementoID())) {
-                
-            }
-        }*/
-        //this.elementoReporte.decrypt();
         this.elementoReporte = null;
         this.elementoReporte = new ElementoReporte();
     }
-    
-    
-    
 
+    /**
+     * @return the infractorReporte
+     */
+    public InfractorReporte getInfractorReporte() {
+        return infractorReporte;
+    }
+
+    /**
+     * @param infractorReporte the infractorReporte to set
+     */
+    public void setInfractorReporte(InfractorReporte infractorReporte) {
+        this.infractorReporte = infractorReporte;
+    }
+    
+    public void buscarInfractor() throws Exception{
+        Infractor f = this.infractorReporte.getInfractorID();
+        f.encryptRfc();
+        f = this.infractorEJB.findByRfc(f.getRfc());
+        f.decrypt();
+        this.infractorReporte.setInfractorID(f);
+        System.out.println(f);
+    }
+    
+    public void validarDireccion3() throws Exception {
+        Direccion d = this.direccionEJB.find(this.infractorReporte.getDireccionID().getCodigoPostal());
+        d.decrypt();
+        this.infractorReporte.setDireccionID(d);
+    }
+
+    /**
+     * @return the delitos
+     */
+    public List<String> getDelitos() {
+        return delitos;
+    }
+
+    /**
+     * @param delitos the delitos to set
+     */
+    public void setDelitos(List<String> delitos) {
+        this.delitos = delitos;
+    }
+    
+    public void agregarInfractorReporte() throws Exception{
+        this.reporte.encrypt();
+        this.infractorReporte.setReporteID(reporte);
+        this.infractorReporte.makeDelitosString();
+        this.infractorReporte.encrypt();
+        this.reporte.getInfractorReporteList().add(infractorReporte);
+        this.infractorReporteEJB.create(infractorReporte);
+        this.reporteEJB.edit(reporte);
+        this.infractorReporte =  null;
+        this.infractorReporte = new InfractorReporte();
+    }
+
+    /*public void subirImagenDetenido(Integer id) throws Exception{
+        for(InfractorReporte ir : this.reporte.getInfractorReporteList()){
+            if(ir.getIdInfractorReporte().equals(id)){
+                if(ir.getFile() != null){
+                    UploadImageHelper u = new UploadImageHelper();
+                    u.processUpload(ir.getFile());
+                    break;
+                }
+                System.out.println("Entro");
+            }
+        }
+    }*/
     
 }
