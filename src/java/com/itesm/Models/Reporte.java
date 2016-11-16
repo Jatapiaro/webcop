@@ -316,6 +316,9 @@ public class Reporte implements Serializable {
         for(InfractorReporte ir : this.infractorReporteList){
             ir.decrypt();
         }
+        for(Objeto o : this.objetoList){
+            o.decrypt();
+        }
     }
     
     public void decryptList() throws Exception {

@@ -158,6 +158,32 @@
                 </h:form>
             </p:tab>
             
+            <p:tab id="objetos" title="Objetos recogidos como evidencia">
+                <h:form>
+                    <p:growl id="growl"/>
+                </h:form>
+                <p:dataTable id="objetosData" paginator="true" rows="5" value="#{reporteController.reporte.objetoList}" var="objeto">
+                    <f:facet name="header">
+                        Lista de objetos
+                    </f:facet> 
+                    <p:column headerText="Nombre">
+                        <p:outputLabel value="#{objeto.nombre}"/>
+                    </p:column>
+                    <p:column headerText="Descripción">
+                        <p:outputLabel value="#{objeto.descripcion}"/>
+                    </p:column>
+                    <p:column headerText="Ver Imagen">
+                        <h:form>
+                            <p:commandButton rendered="#{objeto.hasImage}" value="Ver imagen"/>
+                            <p:commandButton rendered="#{!objeto.hasImage}" value="Agregar imagen"/>                            
+                        </h:form>
+                    </p:column>
+                </p:dataTable> 
+                <h:form>
+                    <!--<p:commandButton value="Agregar objeto" oncomplete="PF('widgetObjeto').show();" update=":dialogObjeto"/>-->      
+                </h:form>
+            </p:tab>
+            
         </p:accordionPanel>
         
         
@@ -284,6 +310,32 @@
                 <p:panelGrid>  
                     <h:inputFile id="file" value="#{reporteController.infractorReporte.file}"/>
                     <h:commandButton value="Subir imagen" actionListener="#{reporteController.subirImagenDetenido()}"/>
+                </p:panelGrid>
+            </h:form>
+        </p:dialog>
+        
+        <p:dialog header="Nuevo objeto/evidencia" widgetVar="widgetObjeto" id="dialogObjeto" modal="true">
+            <h:form>
+                <p:messages autoUpdate="true"/>
+                <p:panelGrid>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel for="Nombre" value="Nombre del objeto: "/>
+                            <p:inputText id="Nombre" value="#{objetosBean.objeto.nombre}" required="true"/>
+                        </p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel for="Descripcion" value="Descripción del objeto:"/>
+                            <p:inputText id="Descripcion" value="#{objetosBean.objeto.descripcion}" required="true"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:commandButton value="Registrar objeto" actionListener="#{objetosBean.registrar(reporteBean.consulta.id)}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetObjeto').hide();" update=":accordion:objetosData"/>
+                        </p:column>
+                    </p:row>
                 </p:panelGrid>
             </h:form>
         </p:dialog>

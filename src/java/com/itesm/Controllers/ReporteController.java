@@ -12,6 +12,7 @@ import com.itesm.Ejbs.ElementoFacadeLocal;
 import com.itesm.Ejbs.ElementoReporteFacadeLocal;
 import com.itesm.Ejbs.InfractorFacadeLocal;
 import com.itesm.Ejbs.InfractorReporteFacadeLocal;
+import com.itesm.Ejbs.ObjetoFacadeLocal;
 import com.itesm.Ejbs.PatrullaFacadeLocal;
 import com.itesm.Ejbs.ReporteFacadeLocal;
 import com.itesm.Helpers.UploadImageHelper;
@@ -20,6 +21,7 @@ import com.itesm.Models.Elemento;
 import com.itesm.Models.ElementoReporte;
 import com.itesm.Models.Infractor;
 import com.itesm.Models.InfractorReporte;
+import com.itesm.Models.Objeto;
 import com.itesm.Models.Patrulla;
 import com.itesm.Models.Reporte;
 import java.io.IOException;
@@ -53,7 +55,7 @@ public class ReporteController implements Serializable{
     private ElementoReporte elementoReporte;
     private InfractorReporte infractorReporte;
     private List<String> delitos;
-    private Part file;
+    private Objeto objeto;
     private boolean uploaded = false;
 
     @EJB
@@ -76,6 +78,9 @@ public class ReporteController implements Serializable{
     
     @EJB
     private InfractorFacadeLocal infractorEJB;
+    
+    @EJB
+    private ObjetoFacadeLocal objetoEJB;
     
     @PostConstruct
     public void init() {
@@ -357,19 +362,16 @@ public class ReporteController implements Serializable{
             this.infractorReporte = new InfractorReporte();
         }
     }
-
-    /**
-     * @return the file
-     */
-    public Part getFile() {
-        return file;
-    }
-
-    /**
-     * @param file the file to set
-     */
-    public void setFile(Part file) {
-        this.file = file;
+    
+    
+    public void agregarObjeto() throws Exception{
+        this.reporte.encrypt();
+        this.objeto.encrypt();
+        this.reporte.getObjetoList().add(objeto);
+        this.objetoEJB.create(objeto);
+        this.reporteEJB.edit(reporte);
+        this.objeto = null;
+        this.objeto = new Objeto();
     }
     
 }
