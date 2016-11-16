@@ -10,6 +10,7 @@ import com.itesm.Ejbs.DenuncianteFacadeLocal;
 import com.itesm.Ejbs.DireccionFacadeLocal;
 import com.itesm.Ejbs.ElementoFacadeLocal;
 import com.itesm.Ejbs.ElementoReporteFacadeLocal;
+import com.itesm.Ejbs.FotoFacadeLocal;
 import com.itesm.Ejbs.InfractorFacadeLocal;
 import com.itesm.Ejbs.InfractorReporteFacadeLocal;
 import com.itesm.Ejbs.ObjetoFacadeLocal;
@@ -19,6 +20,7 @@ import com.itesm.Helpers.UploadImageHelper;
 import com.itesm.Models.Direccion;
 import com.itesm.Models.Elemento;
 import com.itesm.Models.ElementoReporte;
+import com.itesm.Models.Foto;
 import com.itesm.Models.Infractor;
 import com.itesm.Models.InfractorReporte;
 import com.itesm.Models.Objeto;
@@ -47,6 +49,8 @@ import javax.servlet.http.Part;
 @Named
 @ViewScoped
 public class ReporteController implements Serializable{
+
+
     
     @EJB
     private ReporteFacadeLocal reporteEJB;
@@ -56,6 +60,7 @@ public class ReporteController implements Serializable{
     private InfractorReporte infractorReporte;
     private List<String> delitos;
     private Objeto objeto;
+    private Foto foto;
     private boolean uploaded = false;
 
     @EJB
@@ -82,12 +87,17 @@ public class ReporteController implements Serializable{
     @EJB
     private ObjetoFacadeLocal objetoEJB;
     
+    @EJB
+    private FotoFacadeLocal fotoEJB;
+    
     @PostConstruct
     public void init() {
         this.reporte = new Reporte();
         this.reportes = new ArrayList<Reporte>();
         this.elementoReporte = new ElementoReporte();
         this.infractorReporte = new InfractorReporte();
+        this.objeto = new Objeto();
+        this.foto = new Foto();
         this.setDelitos(new ArrayList<String>());
         setDelitos(new ArrayList<String>());
         getDelitos().add("Homicidio Doloso");
@@ -345,6 +355,10 @@ public class ReporteController implements Serializable{
         this.infractorReporte = this.infractorReporteEJB.find(id);
         this.infractorReporte.decrypt();
     }
+    
+    public void resetUploaded(){
+        this.uploaded = false;
+    }
 
     public void subirImagenDetenido() throws Exception{
         if(this.uploaded == false && this.infractorReporte.getFile()!=null){
@@ -366,12 +380,84 @@ public class ReporteController implements Serializable{
     
     public void agregarObjeto() throws Exception{
         this.reporte.encrypt();
-        this.objeto.encrypt();
-        this.reporte.getObjetoList().add(objeto);
-        this.objetoEJB.create(objeto);
+        this.objeto.setReporteID(reporte);
+        this.getObjeto().encrypt();
+        this.reporte.getObjetoList().add(getObjeto());
+        this.objetoEJB.create(getObjeto());
         this.reporteEJB.edit(reporte);
-        this.objeto = null;
-        this.objeto = new Objeto();
+        this.setObjeto(null);
+        this.setObjeto(new Objeto());
     }
+    
+    public void encontrarObjetoParaFoto(Object id) throws Exception {
+        this.uploaded = false;
+        if(id!=null){
+            this.objeto = this.objetoEJB.find(id);
+            this.objeto.decrypt();
+        }
+    }
+
+    public void subirImagenObjeto() throws Exception {
+        if (this.uploaded == false && this.objeto.getFile() != null) {
+            UploadImageHelper u = new UploadImageHelper();
+            if (this.objeto.getHasImage()) {
+                u.deleteFile(this.objeto.getImagen());
+            }
+            String s = u.processUpload(this.objeto.getFile());
+            this.uploaded = true;
+            this.objeto.setHasImage(true);
+            this.objeto.setImagen(s);
+            this.objeto.encrypt();
+            this.objetoEJB.edit(objeto);
+            this.objeto = null;
+            this.objeto = new Objeto();
+        }
+    }
+    
+    public void agregarFoto() throws Exception{
+        if(this.uploaded == false && this.foto.getFile()!=null){
+            UploadImageHelper u = new UploadImageHelper();
+            String s = u.processUpload(this.foto.getFile());
+            this.foto.setFoto(s);
+            this.reporte.encrypt();
+            this.foto.setReporteID(reporte);
+            this.foto.encrypt();
+            this.reporte.getFotoList().add(foto);
+            this.fotoEJB.create(foto);
+            this.reporteEJB.edit(reporte);
+            this.foto = null;
+            this.foto = new Foto();
+            this.uploaded = true;
+        }
+    }
+    
+    /**
+     * @return the foto
+     */
+    public Foto getFoto() {
+        return foto;
+    }
+
+    /**
+     * @param foto the foto to set
+     */
+    public void setFoto(Foto foto) {
+        this.foto = foto;
+    }
+
+    /**
+     * @return the objeto
+     */
+    public Objeto getObjeto() {
+        return objeto;
+    }
+
+    /**
+     * @param objeto the objeto to set
+     */
+    public void setObjeto(Objeto objeto) {
+        this.objeto = objeto;
+    }
+    
     
 }

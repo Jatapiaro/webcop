@@ -53,7 +53,7 @@ public class Objeto implements Serializable {
     @Basic(optional = false)
     @NotNull
     @Column(name = "hasImage")
-    private short hasImage;
+    private boolean hasImage;
     @Lob
     @Size(max = 65535)
     @Column(name = "imagen")
@@ -79,7 +79,7 @@ public class Objeto implements Serializable {
         this.idObjeto = idObjeto;
     }
 
-    public Objeto(Integer idObjeto, String descripcion, short hasImage) {
+    public Objeto(Integer idObjeto, String descripcion, boolean hasImage) {
         this.idObjeto = idObjeto;
         this.descripcion = descripcion;
         this.hasImage = hasImage;
@@ -101,11 +101,11 @@ public class Objeto implements Serializable {
         this.descripcion = descripcion;
     }
 
-    public short getHasImage() {
+    public boolean getHasImage() {
         return hasImage;
     }
 
-    public void setHasImage(short hasImage) {
+    public void setHasImage(boolean hasImage) {
         this.hasImage = hasImage;
     }
 
@@ -176,14 +176,14 @@ public class Objeto implements Serializable {
         if(!decrypted){
             Dao d = new Dao();
             this.descripcion = d.decrypt(this.descripcion);
-            this.nombre = d.decrypt(this.descripcion);
+            this.nombre = d.decrypt(this.nombre);
         }
     }
     
     public void encrypt() throws Exception{
         Dao d = new Dao();
         this.descripcion = d.encrypt(this.descripcion);
-        this.nombre = d.encrypt(this.descripcion);
+        this.nombre = d.encrypt(this.nombre);
     }
     
 }

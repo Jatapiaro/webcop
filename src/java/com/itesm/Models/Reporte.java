@@ -289,13 +289,31 @@ public class Reporte implements Serializable {
         this.titulo = d.encrypt(this.titulo);
         this.calle = d.encrypt(this.calle);
         this.denuncianteID.encrypt();
-        for(ElementoReporte er : this.elementoReporteList){
-            er.getElementoID().encrypt();
-            er.getPatrullaID().encrypt();
-            er.encrypt();
+        
+        if(this.elementoReporteList!=null){
+            for(ElementoReporte er : this.elementoReporteList){
+                er.getElementoID().encrypt();
+                er.getPatrullaID().encrypt();
+                er.encrypt();
+            }
         }
-        for (InfractorReporte ir : this.infractorReporteList) {
-            ir.encrypt();
+        
+        if(this.infractorReporteList!=null){
+            for (InfractorReporte ir : this.infractorReporteList) {
+                ir.encrypt();
+            }
+        }
+        
+        if(this.objetoList!=null){
+            for(Objeto o : this.objetoList){
+                o.encrypt();
+            }
+        }
+        
+        if (this.fotoList != null) {
+            for (Foto f : this.fotoList) {
+                f.encrypt();
+            }
         }
         
     }
@@ -318,6 +336,9 @@ public class Reporte implements Serializable {
         }
         for(Objeto o : this.objetoList){
             o.decrypt();
+        }
+        for(Foto f : this.fotoList){
+            f.decrypt();
         }
     }
     
