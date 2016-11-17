@@ -16,7 +16,9 @@ import com.itesm.Ejbs.InfractorReporteFacadeLocal;
 import com.itesm.Ejbs.ObjetoFacadeLocal;
 import com.itesm.Ejbs.PatrullaFacadeLocal;
 import com.itesm.Ejbs.ReporteFacadeLocal;
+import com.itesm.Ejbs.VideoFacadeLocal;
 import com.itesm.Helpers.UploadImageHelper;
+import com.itesm.Helpers.UploadVideoHelper;
 import com.itesm.Models.Direccion;
 import com.itesm.Models.Elemento;
 import com.itesm.Models.ElementoReporte;
@@ -26,6 +28,7 @@ import com.itesm.Models.InfractorReporte;
 import com.itesm.Models.Objeto;
 import com.itesm.Models.Patrulla;
 import com.itesm.Models.Reporte;
+import com.itesm.Models.Video;
 import java.io.IOException;
 import java.io.Serializable;
 import java.text.DateFormat;
@@ -62,6 +65,8 @@ public class ReporteController implements Serializable{
     private Objeto objeto;
     private Foto foto;
     private boolean uploaded = false;
+    private Video video;
+    private String videoUrl;
 
     @EJB
     private DireccionFacadeLocal direccionEJB;
@@ -90,6 +95,9 @@ public class ReporteController implements Serializable{
     @EJB
     private FotoFacadeLocal fotoEJB;
     
+    @EJB
+    private VideoFacadeLocal videoEJB;
+    
     @PostConstruct
     public void init() {
         this.reporte = new Reporte();
@@ -98,6 +106,8 @@ public class ReporteController implements Serializable{
         this.infractorReporte = new InfractorReporte();
         this.objeto = new Objeto();
         this.foto = new Foto();
+        this.video = new Video();
+        this.videoUrl = "";
         this.setDelitos(new ArrayList<String>());
         setDelitos(new ArrayList<String>());
         getDelitos().add("Homicidio Doloso");
@@ -458,6 +468,56 @@ public class ReporteController implements Serializable{
     public void setObjeto(Objeto objeto) {
         this.objeto = objeto;
     }
+
+    /**
+     * @return the video
+     */
+    public Video getVideo() {
+        return video;
+    }
+
+    /**
+     * @param video the video to set
+     */
+    public void setVideo(Video video) {
+        this.video = video;
+    }
     
+    public void agregarVideo() throws Exception {
+        if (this.uploaded == false && this.video.getFile() != null) {
+            UploadVideoHelper u = new UploadVideoHelper();
+            String s = u.processUpload(this.video.getFile());
+            this.video.setVideo(s);
+            this.reporte.encrypt();
+            this.video.setReporteID(reporte);
+            this.video.encrypt();
+            this.reporte.getVideoList().add(video);
+            this.videoEJB.create(video);
+            this.reporteEJB.edit(reporte);
+            this.video = null;
+            this.video = new Video();
+            this.uploaded = true;
+        }
+    }
+
+    /**
+     * @return the videoUrl
+     */
+    public String getVideoUrl() {
+        return videoUrl;
+    }
+
+    /**
+     * @param videoUrl the videoUrl to set
+     */
+    public void setVideoUrl(String videoUrl) {
+        this.videoUrl = videoUrl;
+    }
+    
+    public void loadVideo(String url){
+        this.videoUrl = url;
+    }
+
+  
     
 }

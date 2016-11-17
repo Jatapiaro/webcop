@@ -5,6 +5,7 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -18,6 +19,8 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
+import javax.persistence.Transient;
+import javax.servlet.http.Part;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -61,8 +64,13 @@ public class Video implements Serializable {
     @JoinColumn(name = "reporteID", referencedColumnName = "idReporte")
     @ManyToOne(optional = false)
     private Reporte reporteID;
+    @Transient
+    private Part file;
+    @Transient
+    private boolean decrypted;
 
     public Video() {
+        this.decrypted = false;
     }
 
     public Video(Integer idVideo) {
@@ -139,6 +147,34 @@ public class Video implements Serializable {
     @Override
     public String toString() {
         return "com.itesm.Models.Video[ idVideo=" + idVideo + " ]";
+    }
+
+    /**
+     * @return the file
+     */
+    public Part getFile() {
+        return file;
+    }
+
+    /**
+     * @param file the file to set
+     */
+    public void setFile(Part file) {
+        this.file = file;
+    }
+    
+    public void encrypt() throws Exception{
+        Dao d = new Dao();
+        this.nombre = d.encrypt(this.nombre);
+        this.descripcion = d.encrypt(this.descripcion);
+    }
+    
+    public void decrypt() throws Exception {
+        if(this.decrypted == false){
+            Dao d = new Dao();
+            this.nombre = d.decrypt(this.nombre);
+            this.descripcion = d.decrypt(this.descripcion);
+        }
     }
     
 }

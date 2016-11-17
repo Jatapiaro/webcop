@@ -215,11 +215,24 @@
                 </h:form>
             </p:tab>
             
-            <!--<p:tab title="A video">
-                <p:media player="quicktime" value="/resources/media/video.mp4" width="500" height="300">
-                    <f:param name="autostart" value="0"/>
-                </p:media>
-            </p:tab>-->
+            <p:tab title="Soporte documental / videos">
+                <h:form>
+                    <p:dataTable value="#{reporteController.reporte.videoList}" var="video">
+                        <p:column headerText="Nombre">
+                            <p:outputLabel value="#{video.nombre}"/>
+                        </p:column>
+                        <p:column headerText="Descripción">
+                            <p:outputLabel value="#{video.descripcion}"/>
+                        </p:column>
+                        <p:column headerText="Ver video">
+                            <p:commandButton value="Ver video" actionListener="#{reporteController.loadVideo(video.video)}" oncomplete="PF('widgetWatchVideo').show();" update=":dialogWatchVideo"/>
+                        </p:column>
+                    </p:dataTable>
+                </h:form>
+                <h:form>
+                    <p:commandButton value="Agregar nuevo video" oncomplete="PF('widgetVideo').show();" update=":dialogVideo"/>
+                </h:form>
+            </p:tab>
             
         </p:accordionPanel>
         
@@ -411,6 +424,37 @@
                 </p:panelGrid>
                 <h:commandButton value="Agregar foto" actionListener="#{reporteController.agregarFoto()}"/>
             </h:form>
+        </p:dialog>
+        
+        <p:dialog header="Nuevo Video" widgetVar="widgetVideo" id="dialogVideo" modal="true">
+            <h:form enctype="multipart/form-data">
+                <p:panelGrid>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel for="N1" value="Nombre"/>
+                            <p:inputText id="N1" value="#{reporteController.video.nombre}" required="true" label="Nombre"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel for="D2" value="Descripción"/>
+                            <p:inputText id="D2" value="#{reporteController.video.descripcion}" required="true" label="Descripción"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <h:inputFile id="file" value="#{reporteController.video.file}"/>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>
+                <h:commandButton value="Agregar video" actionListener="#{reporteController.agregarVideo()}"/>
+            </h:form>
+        </p:dialog>
+        
+        <p:dialog header="Ver video" widgetVar="widgetWatchVideo" id="dialogWatchVideo" modal="true">
+            <p:media player="quicktime" value="/resources/media/#{reporteController.videoUrl}" width="500" height="300">
+                <f:param name="autostart" value="0"/>
+            </p:media>
         </p:dialog>
         
         

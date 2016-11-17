@@ -316,6 +316,12 @@ public class Reporte implements Serializable {
             }
         }
         
+        if(this.videoList != null){
+            for(Video v : this.videoList){
+                v.encrypt();
+            }
+        }
+        
     }
     
     public void decrypt() throws Exception {
@@ -338,6 +344,9 @@ public class Reporte implements Serializable {
             o.decrypt();
         }
         for(Foto f : this.fotoList){
+            f.decrypt();
+        }
+        for(Video f : this.videoList){
             f.decrypt();
         }
     }
