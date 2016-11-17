@@ -234,6 +234,37 @@
                 </h:form>
             </p:tab>
             
+            <p:tab id="Testigos" title="Testigos">                
+                <p:tabView id="TestigosTab" value="#{reporteController.reporte.testigoList}" var="testigo">
+                    <p:tab title="#{testigo.rfc}: #{testigo}">
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Direccion: #{testigo.direccionID}"/>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputPanel>
+                                        <h:outputText rendered="#{not empty testigo.firma}" style="font-size:24px;display:block" value="Firma" />
+                                        <p:signature style="width:300px;height:200px;" value="#{testigo.firma}" readonly="true"
+                                                     rendered="#{not empty testigo.firma}" backgroundColor="#eaeaea" color="#03a9f4"/>
+                                    </p:outputPanel>
+                                </p:column>
+                            </p:row>
+                            <p:row>
+                                <p:column>
+                                    <p:outputLabel value="Testimonio: #{testigo.testimonio}"/>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:tab>
+                </p:tabView>
+                <h:form>
+                    <!--<p:commandButton value="Agregar testigo"  oncomplete="PF('widgetTestigo').show();" update=":dialogTestigo"/>-->      
+                </h:form>
+            </p:tab>
+            
         </p:accordionPanel>
         
         
@@ -455,6 +486,148 @@
             <p:media player="quicktime" value="/resources/media/#{reporteController.videoUrl}" width="500" height="300">
                 <f:param name="autostart" value="0"/>
             </p:media>
+        </p:dialog>
+        
+        <p:dialog header="Testigo" widgetVar="widgetTestigo" id="dialogTestigo" modal="true">
+            <h:form>
+                <p:wizard>
+                    <p:tab title="Datos generales del testigo">
+                        <p:panel header="Nombre del testigo">
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel for="RFC2" value="RFC"/>
+                                        <p:inputMask id="RFC2" mask="aaaa999999aaaaaa99" value="#{testigosBean.testigo.rfc}" required="true" label="RFC"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel for="Nombre2" value="Nombre"/>
+                                        <p:inputText value="#{testigosBean.testigo.nombre}" id="Nombre2" required="true" label="Nombre"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel for="ApellidoP2" value="Apellido Paterno"/>
+                                        <p:inputText value="#{testigosBean.testigo.apellidoPaterno}" id="ApellidoP2" required="true" label="Apellido Paterno"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel for="ApellidoM2" value="Apellido Materno"/>
+                                        <p:inputText value="#{testigosBean.testigo.apellidoMaterno}" id="ApellidoM2" required="true" label="Apellido Paterno"/>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                    </p:tab>
+                    <p:tab title="Dirección del testigo">
+                        <p:panel header="Dirección">
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel for="CP3" value="Codigo Postal"/>
+                                        <p:inputMask id="CP3" mask="99999" value="#{testigosBean.testigo.direccion.codigoPostal}" required="true" label="Código Postal">
+                                            <p:ajax update="direccionTest" listener="#{testigosBean.findDireccion()}" event="keyup"/>
+                                        </p:inputMask>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel id="direccionTest" value="#{testigosBean.testigo.direccion}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel for="Calle3" value="Calle"/>
+                                        <p:inputText id="Calle3" value="#{testigosBean.testigo.direccion.calle}" required="true" label="Calle"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel for="NumeroE3" value="Número Exterior"/>
+                                        <p:inputText id="NumeroE3" value="#{testigosBean.testigo.direccion.numeroExterior}" required="true" label="Número Exterior"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel for="NumeroI3" value="Número Interior"/>
+                                        <p:inputText id="NumeroI3" value="#{testigosBean.testigo.direccion.numeroInterior}"/>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                    </p:tab>
+                    <p:tab title="Declaración">
+                        <p:panel header="Redacta tu declaración">
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column>
+                                        <strong><p:outputLabel for="testi" value="Declaración de: #{testigosBean.testigo}"/></strong>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:row>
+                                            <p:column>
+                                                <p:inputTextarea id="testi" cols="50" value="#{testigosBean.testigo.testimonio}" required="true" label="Testimonio"/>
+                                            </p:column>
+                                        </p:row>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                    </p:tab>
+                    <p:tab title="Firma">
+                        <p:panelGrid>
+                            <p:row>
+                                <p:column>
+                                    <p:panel header="Firma">
+                                        <p:signature style="width:300px;height:200px"  backgroundColor="#DCDCDC" widgetVar="sig" guideline="true" guidelineOffset="20" required="true" value="#{testigosBean.testigo.firma}" id="Firma"/>
+                                        <div style="margin:20px">
+                                            <p:commandButton value="Clear" icon="ui-icon-close" type="button" onclick="PF('sig').clear()"/>
+                                        </div>   
+                                    </p:panel>
+                                </p:column>
+                            </p:row>
+                        </p:panelGrid>
+                    </p:tab>
+                    <p:tab title="Resumen">
+                        <p:panel header="Datos del Testigo">
+                            <p:panelGrid>
+                                <p:row>
+                                    <p:column><p:outputLabel value="RFC: #{testigosBean.testigo.rfc}"/></p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column><p:outputLabel value="Nombre: #{testigosBean.testigo}"/></p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputLabel value="Dirección: #{testigosBean.testigo.goodDirection()}"/>
+                                    </p:column>
+                                </p:row>
+                                <p:row>
+                                    <p:column>
+                                        <p:outputPanel>
+                                            <h:outputText rendered="#{not empty testigosBean.testigo.firma}" style="font-size:24px;display:block" value="Firma" />
+                                            <p:signature style="width:300px;height:200px;" value="#{testigosBean.testigo.firma}" readonly="true"
+                                                         rendered="#{not empty testigosBean.testigo.firma}" backgroundColor="#eaeaea" color="#03a9f4"/>
+                                        </p:outputPanel>
+                                    </p:column>
+                                </p:row>
+                            </p:panelGrid>
+                        </p:panel>
+                    </p:tab>
+                    <p:tab title="Testimonio">
+                        <p:panelGrid>
+                            <p:row>
+                                <p:outputLabel value="Testimonio: #{testigosBean.testigo.testimonio}"/>
+                            </p:row>
+                        </p:panelGrid>
+                        <p:commandButton value="Registrar testigo" actionListener="#{testigosBean.registrar(reporteBean.consulta.id)}" oncomplete="PF('widgetTestigo').hide();" update=":accordion:TestigosTab"/>
+                    </p:tab>
+                </p:wizard>
+            </h:form>
         </p:dialog>
         
         

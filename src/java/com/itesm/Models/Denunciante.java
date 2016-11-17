@@ -237,7 +237,9 @@ public class Denunciante implements Serializable {
         this.apellidoMaterno = d.encrypt(this.apellidoMaterno);
         this.rfc = d.encrypt(this.rfc);
         this.calle = d.encrypt(this.calle);
-        this.numeroInterior = d.encrypt(this.numeroInterior);
+        if(this.numeroInterior!=null){
+            this.numeroInterior = d.encrypt(this.numeroInterior);
+        }
         this.numeroExterior = d.encrypt(this.numeroExterior);
     }
     
@@ -248,7 +250,9 @@ public class Denunciante implements Serializable {
         this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
         this.rfc = d.decrypt(this.rfc);
         this.calle = d.decrypt(this.calle);
-        this.numeroInterior = d.decrypt(this.numeroInterior);
+        if(this.numeroInterior!=null){
+            this.numeroInterior = d.decrypt(this.numeroInterior);
+        }
         this.numeroExterior = d.decrypt(this.numeroExterior);
     }
     

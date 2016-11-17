@@ -5,6 +5,7 @@
  */
 package com.itesm.Models;
 
+import com.itesm.Dao.Dao;
 import java.io.Serializable;
 import javax.persistence.Basic;
 import javax.persistence.Column;
@@ -18,6 +19,7 @@ import javax.persistence.ManyToOne;
 import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -100,8 +102,12 @@ public class Testigo implements Serializable {
     @JoinColumn(name = "direccionID", referencedColumnName = "codigoPostal")
     @ManyToOne(optional = false)
     private Direccion direccionID;
+    @Transient
+    private boolean decrypted;
 
     public Testigo() {
+        decrypted = true;
+        this.direccionID = new Direccion();
     }
 
     public Testigo(Integer idTestigo) {
@@ -240,6 +246,40 @@ public class Testigo implements Serializable {
     @Override
     public String toString() {
         return "com.itesm.Models.Testigo[ idTestigo=" + idTestigo + " ]";
+    }
+    
+    public String nombreCompleto(){
+        return this.nombre+" "+this.apellidoPaterno+" "+this.apellidoPaterno; 
+    }
+    
+    public void encrypt() throws Exception{
+        Dao d = new Dao();
+        this.nombre = d.encrypt(this.nombre);
+        this.apellidoPaterno = d.encrypt(this.apellidoPaterno);
+        this.apellidoMaterno = d.encrypt(this.apellidoMaterno);
+        this.calle = d.encrypt(this.calle);
+        this.rfc = d.encrypt(this.rfc);
+        this.testimonio = d.encrypt(this.testimonio);
+        if (this.numeroInterior != null) {
+            this.numeroInterior = d.encrypt(this.numeroInterior);
+        }
+        this.numeroExterior = d.encrypt(this.numeroExterior);
+    }
+    
+    public void decrypt() throws Exception {
+        if(this.decrypted==false){
+            Dao d = new Dao();
+            this.nombre = d.decrypt(this.nombre);
+            this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
+            this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
+            this.calle = d.decrypt(this.calle);
+            this.rfc = d.decrypt(this.rfc);
+            this.testimonio = d.decrypt(this.testimonio);
+            if (this.numeroInterior != null) {
+                this.numeroInterior = d.decrypt(this.numeroInterior);
+            }
+            this.numeroExterior = d.decrypt(this.numeroExterior);
+        }
     }
     
 }

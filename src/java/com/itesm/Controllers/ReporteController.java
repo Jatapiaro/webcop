@@ -28,6 +28,7 @@ import com.itesm.Models.InfractorReporte;
 import com.itesm.Models.Objeto;
 import com.itesm.Models.Patrulla;
 import com.itesm.Models.Reporte;
+import com.itesm.Models.Testigo;
 import com.itesm.Models.Video;
 import java.io.IOException;
 import java.io.Serializable;
@@ -67,6 +68,7 @@ public class ReporteController implements Serializable{
     private boolean uploaded = false;
     private Video video;
     private String videoUrl;
+    private Testigo testigo;
 
     @EJB
     private DireccionFacadeLocal direccionEJB;
@@ -108,6 +110,7 @@ public class ReporteController implements Serializable{
         this.foto = new Foto();
         this.video = new Video();
         this.videoUrl = "";
+        this.testigo = new Testigo();
         this.setDelitos(new ArrayList<String>());
         setDelitos(new ArrayList<String>());
         getDelitos().add("Homicidio Doloso");
@@ -333,6 +336,12 @@ public class ReporteController implements Serializable{
         d.decrypt();
         this.infractorReporte.setDireccionID(d);
     }
+    
+    public void validarDireccion4() throws Exception {
+        Direccion d = this.direccionEJB.find(this.testigo.getDireccionID().getCodigoPostal());
+        d.decrypt();
+        this.testigo.setDireccionID(d);
+    }
 
     /**
      * @return the delitos
@@ -516,6 +525,20 @@ public class ReporteController implements Serializable{
     
     public void loadVideo(String url){
         this.videoUrl = url;
+    }
+
+    /**
+     * @return the testigo
+     */
+    public Testigo getTestigo() {
+        return testigo;
+    }
+
+    /**
+     * @param testigo the testigo to set
+     */
+    public void setTestigo(Testigo testigo) {
+        this.testigo = testigo;
     }
 
   
