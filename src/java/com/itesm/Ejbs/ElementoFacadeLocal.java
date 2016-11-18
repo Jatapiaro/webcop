@@ -30,7 +30,13 @@ public interface ElementoFacadeLocal {
 
     int count();
     
+    void delete(Integer id);
+    
+    List<Elemento> findAllActivos();
+    
     Elemento findByPlaca(String placa);
+    
+    Elemento findByPlaca2(String placa);
     
     Elemento login(String placa,String password);
 }

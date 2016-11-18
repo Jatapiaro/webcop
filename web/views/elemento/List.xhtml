@@ -47,12 +47,12 @@
                 <p:column headerText="Nivel de acceso">
                     <p:outputLabel value="#{elemento.nivelDeAccesoString()}"/>
                 </p:column>             
-                <!--<p:column headerText="Modificar">
-                    <p:commandButton value="Modificar" actionListener="#{elementoBean.getOneByID(elemento.id)}" oncomplete="PF('widgetDatos2').show();" update=":dialogDatos2"/>
+                <p:column headerText="Modificar">
+                    <p:commandButton value="Modificar" actionListener="#{elementoController.findForEdit(elemento.idElemento)}" oncomplete="PF('widgetDatos2').show();" update=":dialogDatos2"/>
                 </p:column>
                 <p:column headerText="Eliminar">
-                    <p:commandButton value="Eliminar" actionListener="#{elementoBean.delete(elemento.id)}" update="data"/>
-                </p:column>-->               
+                    <p:commandButton value="Eliminar" actionListener="#{elementoController.eliminar(elemento.idElemento)}" update="data"/>
+                </p:column>              
             </p:dataTable>
             <p:commandButton value="Registrar" oncomplete="PF('widgetDatos').show();" update=":dialogDatos"/>
         </h:form>
@@ -70,10 +70,11 @@
 
                     <p:row>
                         <p:column>
-                            <p:outputLabel value="Sector al que pertenece"/>
+                            <p:outputLabel for="Sector" value="Sector al que pertenece"/>
                         </p:column>
                         <p:column>
-                            <p:selectOneMenu converter="selectConverter" id="Sector" value="#{elementoController.elemento.sectorID}">                            
+                            <p:selectOneMenu id="Sector" converter="selectConverter" value="#{elementoController.elemento.sectorID}" required="true">                            
+                                <f:selectItem itemValue="#{null}" itemLabel="Selecciona" />
                                 <f:selectItems value="#{sectorController.sectores}" var="sector" itemLabel="#{sector.identificador} - #{sector.nombre}" itemValue="#{sector}"/> 
                             </p:selectOneMenu>
                         </p:column>                            
@@ -95,8 +96,8 @@
                     </p:row>
 
                     <p:row>
-                        <p:column><p:outputLabel value="Nivel de acceso"/></p:column>
-                        <p:column><p:selectOneMenu value="#{elementoController.elemento.nivelAcceso}">
+                        <p:column><p:outputLabel for="level" value="Nivel de acceso"/></p:column>
+                        <p:column><p:selectOneMenu id="level" value="#{elementoController.elemento.nivelAcceso}" required="true" label="Nivel de acceso">
                                 <f:selectItem itemLabel="Policia" itemValue="0"/>
                                 <f:selectItem itemLabel="Personal del Ministerio Público" itemValue="1"/>
                                 <f:selectItem itemLabel="Administrador" itemValue="2"/>
@@ -109,63 +110,63 @@
                     </p:row>                    
 
                 </p:panelGrid>
-                <p:commandButton value="Registrar" actionListener="#{elementoController.crear()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos').hide();" update=":form:data"/>
+                <p:commandButton value="Registrar" actionListener="#{elementoController.crear()}" oncomplete="if (args &amp;&amp; !args.validationFailed)" update=":form:data"/>
             </h:form>
         </p:dialog>
 
 
 
 
-        <!--<p:dialog header="Actualizar elemento" widgetVar="widgetDatos2" id="dialogDatos2" modal="true">
+        <p:dialog header="Nuevo elemento" widgetVar="widgetDatos2" id="dialogDatos2" modal="true">
             <h:form>
                 <p:messages autoUpdate="true"/>
                 <p:panelGrid>
 
                     <p:row>
-                        <p:column><p:outputLabel for="Placa" value="Número de placa"/></p:column>
-                        <p:column><p:inputMask mask="999999" id="Placa" value="#{elementoBean.elemento.placa}" required="true"/></p:column>
+                        <p:column><p:outputLabel value="Número de placa"/></p:column>
+                        <p:column><p:outputLabel value="#{elementoController.elemento.placa}"/></p:column>
                     </p:row>
 
                     <p:row>
                         <p:column>
-                            <p:outputLabel value="Sector al que pertenece"/>
+                            <p:outputLabel for="Sector" value="Sector al que pertenece"/>
                         </p:column>
                         <p:column>
-                            <p:selectOneMenu id="Sector" filter="true" filterMatchMode="contains" value="#{elementoBean.elemento.sectorID}" required="true">
-                                <f:selectItems value="#{sectorBean.sectores}" var="h" itemLabel="#{h.identificador} - #{h.nombre}" itemValue="#{h.id}"/> 
+                            <p:selectOneMenu id="Sector" converter="selectConverter" value="#{elementoController.elemento.sectorID}" required="true">                            
+                                <f:selectItem itemValue="#{null}" itemLabel="Selecciona" />
+                                <f:selectItems value="#{sectorController.sectores}" var="sector" itemLabel="#{sector.identificador} - #{sector.nombre}" itemValue="#{sector}"/> 
                             </p:selectOneMenu>
                         </p:column>                            
                     </p:row>
 
                     <p:row>
                         <p:column><p:outputLabel for="Nombre" value="Nombre(s)"/></p:column>
-                        <p:column><p:inputText id="Nombre" value="#{elementoBean.elemento.nombre}" required="true"/></p:column>
+                        <p:column><p:inputText id="Nombre" value="#{elementoController.elemento.nombre}" required="true"/></p:column>
                     </p:row>
 
                     <p:row>
                         <p:column><p:outputLabel for="ApellidoP" value="Apellido Paterno"/></p:column>
-                        <p:column><p:inputText id="ApellidoP" value="#{elementoBean.elemento.apellidoPaterno}" required="true" label="Apellido Paterno"/></p:column>
+                        <p:column><p:inputText id="ApellidoP" value="#{elementoController.elemento.apellidoPaterno}" required="true" label="Apellido Paterno"/></p:column>
                     </p:row>
 
                     <p:row>
                         <p:column><p:outputLabel for="ApellidoM" value="Apellido Materno"/></p:column>
-                        <p:column><p:inputText id="ApellidoM" value="#{elementoBean.elemento.apellidoMaterno}" required="true" label="Apellido Materno"/></p:column>
+                        <p:column><p:inputText id="ApellidoM" value="#{elementoController.elemento.apellidoMaterno}" required="true" label="Apellido Materno"/></p:column>
                     </p:row>
 
                     <p:row>
-                        <p:column><p:outputLabel value="Nivel de acceso"/></p:column>
-                        <p:column><p:selectOneMenu value="#{elementoBean.elemento.nivelAcceso}">
+                        <p:column><p:outputLabel for="level" value="Nivel de acceso"/></p:column>
+                        <p:column><p:selectOneMenu id="level" value="#{elementoController.elemento.nivelAcceso}" required="true" label="Nivel de acceso">
                                 <f:selectItem itemLabel="Policia" itemValue="0"/>
                                 <f:selectItem itemLabel="Personal del Ministerio Público" itemValue="1"/>
-                                <f:selectItem itemLabel="Juez" itemValue="2"/>
-                                <f:selectItem itemLabel="Administrador" itemValue="3"/>
+                                <f:selectItem itemLabel="Administrador" itemValue="2"/>
                             </p:selectOneMenu></p:column>
-                    </p:row>                                     
-
+                    </p:row>                    
+                
                 </p:panelGrid>
-                <p:commandButton value="Actualizar datos" actionListener="#{elementoBean.update()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos2').hide();" update=":form:data"/>
+                <p:commandButton value="Modificar" actionListener="#{elementoController.editar()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos2').hide();" update=":form:data"/>
             </h:form>
-        </p:dialog>-->  
+        </p:dialog>  
         
         
     </ui:define>

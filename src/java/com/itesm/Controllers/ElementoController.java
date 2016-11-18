@@ -12,8 +12,11 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
+import javax.faces.application.FacesMessage;
+import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
+import org.primefaces.context.RequestContext;
 
 /**
  *
@@ -35,19 +38,41 @@ public class ElementoController implements Serializable{
     }
     
     public void listar() throws Exception{
-        this.elementos=this.elementoEJB.findAll();
+        this.elementos=this.elementoEJB.findAllActivos();
         for(Elemento e : elementos){
             e.decrypt();
         }
     }
     
     public void crear() throws Exception{
-        this.elemento.setActivo(true);
-        this.elemento.encrypt();
-        this.elementoEJB.create(elemento);
-        this.elemento=null;
-        this.elemento=new Elemento();
+        if(this.elementoEJB.findByPlaca2(this.elemento.getPlaca())==null){
+            this.elemento.setActivo(true);
+            this.elemento.encrypt();
+            this.elementoEJB.create(elemento);
+            this.elemento = null;
+            this.elemento = new Elemento();
+            RequestContext.getCurrentInstance().execute("PF('widgetDatos').hide();");
+        }else{
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "Este elemento/placa ya está registrado", "Este elemento/placa ya está registrado"));
+        }
     }
+    
+    public void editar() throws Exception{
+        this.elemento.encrypt();
+        this.elementoEJB.edit(elemento);
+        this.elemento = null;
+        this.elemento = new Elemento();
+    }
+    
+    public void findForEdit(Object id) throws Exception{
+        this.elemento = this.elementoEJB.find(id);
+        this.elemento.decrypt();
+    }
+    
+    public void eliminar(Integer id){
+        this.elementoEJB.delete(id);
+    }
+    
 
     /**
      * @return the elemento

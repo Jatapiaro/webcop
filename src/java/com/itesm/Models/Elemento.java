@@ -96,6 +96,7 @@ public class Elemento implements Serializable {
 
     public Elemento() {
         this.decrypted = false;
+        this.sectorID = new Sector();
     }
 
     public Elemento(Integer idElemento) {
