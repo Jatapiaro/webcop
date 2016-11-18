@@ -14,8 +14,11 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
+import javax.faces.application.FacesMessage;
+import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
+import org.primefaces.context.RequestContext;
 
 /**
  *
@@ -39,6 +42,12 @@ public class CamaraController implements Serializable{
         this.camaras=new ArrayList<Camara>();
     }
     
+    public void editar(){
+        this.camaraEJB.edit(camara);
+        this.camara = null;
+        this.camara = new Camara();
+    }
+    
     public void listar() throws Exception{
         this.camaras=this.camaraEJB.findAll();
         for(Camara c : camaras){
@@ -47,7 +56,19 @@ public class CamaraController implements Serializable{
     }
     
     public void crear(){
-        this.camaraEJB.create(camara);
+        if(this.camaraEJB.findByIdentificador(this.camara.getIdentificador())==null){
+            this.camara.setActivo(true);
+            this.camaraEJB.create(camara);
+            this.camara = null;
+            this.camara = new Camara();
+            RequestContext.getCurrentInstance().execute("PF('widgetDatos').hide();");
+        }else{
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "Esta cámara/identificador ya esta registrada", "Esta cámara/identificador ya esta registrada"));
+        }
+    }
+    
+    public void eliminar(Integer id){
+        this.camaraEJB.delete(id);
     }
 
     /**
@@ -84,5 +105,9 @@ public class CamaraController implements Serializable{
         this.camara.setIdDireccion(d);
     }
     
+    public void findForEdit(Object id) throws Exception{
+        this.camara = this.camaraEJB.find(id);
+        this.camara.getIdDireccion().decrypt();
+    }
     
 }

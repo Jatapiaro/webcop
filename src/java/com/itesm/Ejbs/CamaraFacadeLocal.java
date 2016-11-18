@@ -30,4 +30,7 @@ public interface CamaraFacadeLocal {
 
     int count();
     
+    void delete(Integer id);
+    
+    Camara findByIdentificador(int identificador);
 }

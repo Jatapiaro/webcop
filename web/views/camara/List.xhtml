@@ -51,13 +51,14 @@
                 </p:column> 
                 <p:column headerText="Ubicación: Calle">
                     <p:outputLabel value="#{camara.calle}"/>
-                </p:column>                 
-                <!--<p:column headerText="Modificar">
-                    <p:commandButton value="Modificar" actionListener="#{camaraBean.findOne(camara.id)}" oncomplete="PF('widgetDatos2').show();" update=":dialogDatos2"/>
+                </p:column>                                 
+                <p:column headerText="Modificar">
+                    <p:commandButton value="Modificar" actionListener="#{camaraController.findForEdit(camara.idCamara)}" oncomplete="PF('widgetDatos2').show();" update=":dialogDatos2"/>
                 </p:column>
                 <p:column headerText="Eliminar">
-                    <p:commandButton value="Eliminar" actionListener="#{camaraBean.delete(camara.id)}" update="data"/>
-                </p:column>-->                
+                    <p:commandButton value="Eliminar" actionListener="#{camaraController.eliminar(camara.idCamara)}" update="data"/>
+                </p:column>
+                
             </p:dataTable>
             <p:commandButton value="Registrar" oncomplete="PF('widgetDatos').show();" update=":dialogDatos"/>
         </h:form>
@@ -65,7 +66,7 @@
 
         <p:dialog header="Nueva cámara" widgetVar="widgetDatos" id="dialogDatos" modal="true">
             <h:form>
-                <p:messages autoUpdate="true"/>
+                <p:messages id="msgs" autoUpdate="true"/>
                 <p:panelGrid>
 
                     <p:row>
@@ -93,46 +94,45 @@
                         </p:column>                        
                     </p:row>
                 </p:panelGrid>
-                <p:commandButton value="Registrar" actionListener="#{camaraController.crear()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos').hide();" update=":form:data"/>
+                <p:commandButton value="Registrar" actionListener="#{camaraController.crear()}" oncomplete="if (args &amp;&amp; !args.validationFailed)" update="msgs :form:data"/>
             </h:form>
         </p:dialog>
 
-
-
-
-        <!--<p:dialog header="Actualizar datos de cámara" widgetVar="widgetDatos2" id="dialogDatos2" modal="true">
+        <p:dialog header="Modificar cámara" widgetVar="widgetDatos2" id="dialogDatos2" modal="true">
             <h:form>
                 <p:messages autoUpdate="true"/>
                 <p:panelGrid>
 
                     <p:row>
-                        <p:column><p:outputLabel for="Identificador" value="Número de cámara"/>
-                            <p:inputMask mask="99999" id="Identificador" value="#{camaraBean.camara.identificador}" required="true"/></p:column>
+                        <p:column><p:outputLabel value="Número de cámara: "/>
+                            <p:outputLabel value="#{camaraController.camara.identificador}"/></p:column>
                     </p:row>
 
                     <p:row>
                         <p:column>
                             <p:outputLabel for="Dirección" value="Direccion (sólo código postal) "/>
-                            <p:inputMask id="Dirección" mask="99999" value="#{camaraBean.camara.direccion.codigoPostal}" required="true">
-                                <p:ajax update="some" listener="#{camaraBean.validarDireccion()}" event="keyup"/>
+                            <p:inputMask id="Dirección" mask="99999" value="#{camaraController.camara.idDireccion.codigoPostal}" required="true">
+                                <p:ajax update="some" listener="#{camaraController.validarDireccion()}" event="change"/>
                             </p:inputMask>
                         </p:column>
                     </p:row>
                     <p:row>
                         <p:column>
-                            <p:outputLabel id="some" value="#{camaraBean.camara.direccion}"/>
+                            <p:outputLabel id="some" value="#{camaraController.camara.idDireccion}"/>
                         </p:column>
                     </p:row>
                     <p:row>
                         <p:column>
                             <p:outputLabel for="Calle" value="Calle donde se ubica la cámara: "/>
-                            <p:inputText id="Calle" value="#{camaraBean.camara.direccion.calle}" required="true"/>
+                            <p:inputText id="Calle" value="#{camaraController.camara.calle}" required="true"/>
                         </p:column>                        
                     </p:row>
                 </p:panelGrid>
-                <p:commandButton value="Actualizar datos" actionListener="#{camaraBean.update()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos2').hide();" update=":form:data"/>
+                <p:commandButton value="Editar" actionListener="#{camaraController.editar()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos2').hide();" update=":form:data"/>
             </h:form>
-        </p:dialog>-->
+        </p:dialog>
+
+
 
         
     </ui:define>
