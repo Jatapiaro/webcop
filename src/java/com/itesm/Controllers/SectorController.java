@@ -12,8 +12,11 @@ import java.util.ArrayList;
 import java.util.List;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
+import javax.faces.application.FacesMessage;
+import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
+import org.primefaces.context.RequestContext;
 
 /**
  *
@@ -35,14 +38,33 @@ public class SectorController implements Serializable{
     }
     
     public void listar(){
-        this.sectores=this.sectorEJB.findAll();
+        this.sectores=this.sectorEJB.findAllActive();
+    }
+    
+    public void eliminar(Integer id){
+        this.sectorEJB.delete(id);
     }
     
     public void crear(){
-        this.sector.setActivo(true);
-        this.sectorEJB.create(sector);
-        this.sector=null;
-        this.sector=new Sector();
+        if(this.sectorEJB.findByIdentificador(this.sector.getIdentificador())==null){
+            this.sector.setActivo(true);
+            this.sectorEJB.create(sector);
+            this.sector = null;
+            this.sector = new Sector();
+            RequestContext.getCurrentInstance().execute("PF('widgetDatos').hide();");
+        }else{
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "Este sector ya esta registrado", "Este sector ya esta registrado"));
+        }
+    }
+    
+    public void editar(){
+        this.sectorEJB.edit(sector);
+        this.sector = null;
+        this.sector = new Sector();
+    }
+    
+    public void findForEdit(Object id){
+        this.sector = this.sectorEJB.find(id);
     }
 
     /**

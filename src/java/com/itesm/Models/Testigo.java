@@ -106,7 +106,7 @@ public class Testigo implements Serializable {
     private boolean decrypted;
 
     public Testigo() {
-        decrypted = true;
+        decrypted = false;
         this.direccionID = new Direccion();
     }
 
@@ -245,7 +245,7 @@ public class Testigo implements Serializable {
 
     @Override
     public String toString() {
-        return "com.itesm.Models.Testigo[ idTestigo=" + idTestigo + " ]";
+        return this.nombre+" "+this.apellidoPaterno+" "+this.apellidoPaterno;
     }
     
     public String nombreCompleto(){
@@ -278,7 +278,9 @@ public class Testigo implements Serializable {
             if (this.numeroInterior != null) {
                 this.numeroInterior = d.decrypt(this.numeroInterior);
             }
+            this.direccionID.decrypt();
             this.numeroExterior = d.decrypt(this.numeroExterior);
+            this.decrypted = true;
         }
     }
     

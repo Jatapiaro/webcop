@@ -33,18 +33,18 @@
                 <f:facet name="header">
                     Sectores de la SSP
                 </f:facet>                 
-                <p:column headerText="Sector" filterBy="#{sector.identificador}" filterMatchMode="contains">
+                <p:column sortBy="#{sector.identificador}" headerText="Sector" filterBy="#{sector.identificador}" filterMatchMode="contains">
                     <p:outputLabel value="#{sector.identificador}"/>
                 </p:column>
                 <p:column headerText="Nombre" filterBy="#{sector.nombre}" filterMatchMode="contains">
                     <p:outputLabel value="#{sector.nombre}"/>
                 </p:column>
                 <p:column headerText="Modificar">
-                    <p:commandButton value="Modificar" actionListener="#{sectorBean.getOneByID(sector.id)}" oncomplete="PF('widgetDatos2').show();" update=":dialogDatos2"/>
-                </p:column>
-                <!--<p:column headerText="Eliminar">
-                    <p:commandButton value="Eliminar" actionListener="#{sectorBean.delete(sector.id)}" update="data"/>
-                </p:column>-->                
+                    <p:commandButton value="Modificar" oncomplete="PF('widgetDatos2').show();" update=":dialogDatos2" actionListener="#{sectorController.findForEdit(sector.idSector)}"/>
+                </p:column>  
+                <p:column headerText="Eliminar">
+                    <p:commandButton value="Eliminar" actionListener="#{sectorController.eliminar(sector.idSector)}" update="data"/>
+                </p:column>                
             </p:dataTable>
             <p:commandButton value="Registrar" oncomplete="PF('widgetDatos').show();" update=":dialogDatos"/>
         </h:form>
@@ -52,7 +52,7 @@
 
         <p:dialog header="Nuevo sector" widgetVar="widgetDatos" id="dialogDatos" modal="true">
             <h:form>
-                <p:messages autoUpdate="true"/>
+                <p:messages id="msgs" autoUpdate="true"/>
                 <p:panelGrid>
                     <p:row>
                         <p:column><p:outputLabel for="Identificador" value="Identificador"/></p:column>
@@ -65,29 +65,30 @@
                     </p:row>
 
                 </p:panelGrid>
-                <p:commandButton value="Registrar" actionListener="#{sectorController.crear()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos').hide();" update=":form:data"/>
+                <p:commandButton value="Registrar" actionListener="#{sectorController.crear()}" oncomplete="if (args &amp;&amp; !args.validationFailed)" update="msgs :form:data"/>
             </h:form>
         </p:dialog>
-
-
-        <p:dialog header="Modificar sector" widgetVar="widgetDatos2" id="dialogDatos2" modal="true">
+        
+        
+        <p:dialog header="Modificar Sector" widgetVar="widgetDatos2" id="dialogDatos2" modal="true">
             <h:form>
                 <p:messages autoUpdate="true"/>
                 <p:panelGrid>
                     <p:row>
-                        <p:column><p:outputLabel for="Identificador" value="Identificador"/></p:column>
-                        <p:column><p:inputMask mask="999" id="Identificador" value="#{sectorBean.sector.identificador}" required="true" maxlength="3"/></p:column>
+                        <p:column><p:outputLabel value="Identificador"/></p:column>
+                        <p:column><p:outputLabel value="#{sectorController.sector.identificador}"/></p:column>
                     </p:row>
 
                     <p:row>
                         <p:column><p:outputLabel for="Nombre" value="Nombre del sector"/></p:column>
-                        <p:column><p:inputText id="Nombre" value="#{sectorBean.sector.nombre}" required="true" label="Nombre del sector"/></p:column>
+                        <p:column><p:inputText id="Nombre" value="#{sectorController.sector.nombre}" required="true" label="Nombre del sector"/></p:column>
                     </p:row>
 
                 </p:panelGrid>
-                <p:commandButton value="Actualizar datos" actionListener="#{sectorBean.update()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos2').hide();" update=":form:data"/>
+                <p:commandButton value="Registrar" actionListener="#{sectorController.editar()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos2').hide();" update=":form:data"/>
             </h:form>
-        </p:dialog>            
+        </p:dialog>
+
 
 
     </ui:define>

@@ -16,6 +16,7 @@ import com.itesm.Ejbs.InfractorReporteFacadeLocal;
 import com.itesm.Ejbs.ObjetoFacadeLocal;
 import com.itesm.Ejbs.PatrullaFacadeLocal;
 import com.itesm.Ejbs.ReporteFacadeLocal;
+import com.itesm.Ejbs.TestigoFacadeLocal;
 import com.itesm.Ejbs.VideoFacadeLocal;
 import com.itesm.Helpers.UploadImageHelper;
 import com.itesm.Helpers.UploadVideoHelper;
@@ -99,6 +100,9 @@ public class ReporteController implements Serializable{
     
     @EJB
     private VideoFacadeLocal videoEJB;
+    
+    @EJB
+    private TestigoFacadeLocal testigoEJB;
     
     @PostConstruct
     public void init() {
@@ -539,6 +543,19 @@ public class ReporteController implements Serializable{
      */
     public void setTestigo(Testigo testigo) {
         this.testigo = testigo;
+    }
+    
+    public void agregarTestigo() throws Exception{
+        
+        this.reporte.encrypt();
+        this.testigo.setReporteID(reporte);
+        this.testigo.encrypt();
+        this.testigoEJB.create(testigo);
+        this.reporte.getTestigoList().add(testigo);  
+        this.reporteEJB.edit(reporte);
+        this.testigo = null;
+        this.testigo = new Testigo();
+        
     }
 
   

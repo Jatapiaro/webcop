@@ -30,4 +30,10 @@ public interface SectorFacadeLocal {
 
     int count();
     
+    Sector findByIdentificador(int identificador);
+    
+    void delete(Integer id);
+    
+    List<Sector> findAllActive();
+    
 }
