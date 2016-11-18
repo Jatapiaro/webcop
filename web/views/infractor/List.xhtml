@@ -45,12 +45,12 @@
                 <p:column headerText="Género">
                     <p:outputLabel value="#{infractor.genero}"/>
                 </p:column>
-                <!--<p:column headerText="Consultar Historial">
-                    <p:commandButton actionListener="#{infractorController.infractorPage(infractor.id)}" value="Ver Historial"/>
-                </p:column>-->            
-                <!--<p:column headerText="Modificar">
-                    <p:commandButton actionListener="#{infractorController.getOneByID(infractor.id)}" value="Modificar Datos" oncomplete="PF('widgetDatos2').show();" update=":dialogDatos2"/>
-                </p:column>-->
+                <p:column headerText="Consultar Historial">
+                    <p:commandButton actionListener="#{infractorController.redirectToViewPage(infractor.idInfractor)}" value="Ver Historial"/>
+                </p:column>            
+                <p:column headerText="Modificar">
+                    <p:commandButton actionListener="#{infractorController.findForEdit(infractor.idInfractor)}" value="Modificar Datos" oncomplete="PF('widgetDatos2').show();" update=":dialogDatos2"/>
+                </p:column>
             </p:dataTable>
             <p:commandButton value="Registrar Infractor" oncomplete="PF('widgetDatos').show();" update=":dialogDatos"/>
         </h:form>
@@ -58,7 +58,7 @@
         
         <p:dialog header="Nuevo infractor" widgetVar="widgetDatos" id="dialogDatos" modal="true">
             <h:form>
-                <p:messages autoUpdate="true"/>
+                <p:messages id="msgs" autoUpdate="true"/>
                 <p:panelGrid>
                     <p:row>
                         <p:column><p:outputLabel for="RFC" value="RFC"/></p:column>
@@ -108,12 +108,12 @@
                     <p:row>
                         <p:column><p:outputLabel value="Religión"/></p:column>
                         <p:column><p:selectOneMenu value="#{infractorController.infractor.religion}">
+                                <f:selectItem itemLabel="Ninguna" itemValue="Ninguna"/>
                                 <f:selectItem itemLabel="Católico" itemValue="Católico"/>
                                 <f:selectItem itemLabel="Judio" itemValue="Judio"/>
                                 <f:selectItem itemLabel="Islam" itemValue="Islam"/>
                                 <f:selectItem itemLabel="Otras religiones" itemValue="Otras religiones"/>
                                 <f:selectItem itemLabel="Protestante o Evangélico" itemValue="Protestante o Evangélico"/>
-                                <f:selectItem itemLabel="Ninguna" itemValue="Ninguna"/>
                             </p:selectOneMenu></p:column>
                     </p:row>                
 
@@ -130,7 +130,86 @@
                     </p:row>                
 
                 </p:panelGrid>
-                <p:commandButton value="Registrar" actionListener="#{infractorController.registrar()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos').hide();" update=":form:data"/>
+                <p:commandButton value="Registrar" actionListener="#{infractorController.registrar()}" oncomplete="if (args &amp;&amp; !args.validationFailed)" update=":form:data"/>
+            </h:form>
+        </p:dialog>
+        
+        
+        <p:dialog header="Modificar infractor" widgetVar="widgetDatos2" id="dialogDatos2" modal="true">
+            <h:form>
+                <p:messages autoUpdate="true"/>
+                <p:panelGrid>
+                    <p:row>
+                        <p:column><p:outputLabel value="RFC"/></p:column>
+                        <p:column><p:outputLabel value="#{infractorController.infractor.rfc}"/></p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column><p:outputLabel for="Nombre" value="Nombre(s)"/></p:column>
+                        <p:column><p:inputText id="Nombre" value="#{infractorController.infractor.nombre}" required="true"/></p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column><p:outputLabel for="ApellidoP" value="Apellido Paterno"/></p:column>
+                        <p:column><p:inputText id="ApellidoP" value="#{infractorController.infractor.apellidoPaterno}" required="true" label="Apellido Paterno"/></p:column>
+                    </p:row>  
+
+                    <p:row>
+                        <p:column><p:outputLabel for="ApellidoM" value="Apellido Materno"/></p:column>
+                        <p:column><p:inputText id="ApellidoM" value="#{infractorController.infractor.apellidoMaterno}" required="true" label="Apellido Materno"/></p:column>
+                    </p:row>                  
+
+
+                    <p:row>
+                        <p:column><p:outputLabel for="FechaNacimiento" value="Fecha de nacimiento:" /></p:column>
+                        <p:column><p:calendar id="FechaNacimiento" navigator="true" value="#{infractorController.infractor.fechaNacimiento}" required="true" label="Fecha de Nacimiento"/></p:column>
+                    </p:row>                
+
+                    <p:row>
+                        <p:column><p:outputLabel value="Sexo"/></p:column>
+                        <p:column><p:selectOneMenu value="#{infractorController.infractor.genero}">
+                                <f:selectItem itemLabel="Masculino" itemValue="Masculino"/>
+                                <f:selectItem itemLabel="Femenino" itemValue="Femenino"/>
+                            </p:selectOneMenu></p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column><p:outputLabel value="Nivel de educación"/></p:column>
+                        <p:column><p:selectOneMenu value="#{infractorController.infractor.nivelEducacion}">
+                                <f:selectItem itemLabel="Ninguno" itemValue="Ninguno"/>
+                                <f:selectItem itemLabel="Primaria" itemValue="Primaria"/>
+                                <f:selectItem itemLabel="Secundaria" itemValue="Secundaria"/>
+                                <f:selectItem itemLabel="Preparatoria" itemValue="Preparatoria"/>
+                                <f:selectItem itemLabel="Superior" itemValue="Superior"/>
+                            </p:selectOneMenu></p:column>
+                    </p:row>
+
+                    <p:row>
+                        <p:column><p:outputLabel value="Religión"/></p:column>
+                        <p:column><p:selectOneMenu value="#{infractorController.infractor.religion}">
+                                <f:selectItem itemLabel="Ninguna" itemValue="Ninguna"/>
+                                <f:selectItem itemLabel="Católico" itemValue="Católico"/>
+                                <f:selectItem itemLabel="Judio" itemValue="Judio"/>
+                                <f:selectItem itemLabel="Islam" itemValue="Islam"/>
+                                <f:selectItem itemLabel="Otras religiones" itemValue="Otras religiones"/>
+                                <f:selectItem itemLabel="Protestante o Evangélico" itemValue="Protestante o Evangélico"/>
+                            </p:selectOneMenu></p:column>
+                    </p:row>                
+
+
+                    <p:row>
+                        <p:column><p:outputLabel value="Etnia"/></p:column>
+                        <p:column><p:selectOneMenu value="#{infractorController.infractor.etnia}">
+                                <f:selectItem itemLabel="Ninguno" itemValue="Ninguno"/>
+                                <f:selectItem itemLabel="Indígena" itemValue="Indígena"/>
+                                <f:selectItem itemLabel="Eurodescendiente" itemValue="Eurodescendiente"/>
+                                <f:selectItem itemLabel="Afromexicano" itemValue="Afromexicano"/>
+                                <f:selectItem itemLabel="Asiático" itemValue="Asiático"/>
+                            </p:selectOneMenu></p:column>
+                    </p:row>                
+
+                </p:panelGrid>
+                <p:commandButton value="Modificar" actionListener="#{infractorController.modificar()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetDatos2').hide();" update=":form:data"/>
             </h:form>
         </p:dialog> 
 

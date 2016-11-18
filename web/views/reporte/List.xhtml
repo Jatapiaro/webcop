@@ -29,7 +29,7 @@
         </f:metadata>
         
         <h:form id="form">
-            <p:dataTable id="data" value="#{reporteController.reportes}" var="reporte">
+            <p:dataTable paginator="true" rows="25" id="data" value="#{reporteController.reportes}" var="reporte">
                 <f:facet name="header">
                     Reportes
                 </f:facet>

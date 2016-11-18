@@ -64,7 +64,7 @@ public class ElementoFacade extends AbstractFacade<Elemento> implements Elemento
 
     @Override
     public List<Elemento> findAllActivos() {
-        Query q = em.createQuery("SELECT e FROM Elemento e WHERE e.activo = :a ORDER BY e.placa ASC", Elemento.class);
+        Query q = em.createQuery("SELECT e FROM Elemento e WHERE e.activo = :a ORDER BY e.idElemento DESC", Elemento.class);
         q.setParameter("a", true);
         return q.getResultList();
     }

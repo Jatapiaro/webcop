@@ -32,5 +32,5 @@ public interface InfractorFacadeLocal {
     
     Infractor findByRfc(String rfc);
     
-    
+    Infractor findByRfc2(String rfc);
 }

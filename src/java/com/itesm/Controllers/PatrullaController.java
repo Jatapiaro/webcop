@@ -66,6 +66,7 @@ public class PatrullaController implements Serializable{
         Dao d = new Dao();
         String placas = d.encrypt(this.patrulla.getPlacas().toUpperCase());
         if(this.patrullaEJB.findByPlacas2(placas)==null){
+            this.patrulla.setPlacas(this.patrulla.getPlacas().toUpperCase());
             this.patrulla.encrypt();
             this.patrulla.setActivo(true);
             this.patrullaEJB.create(patrulla);
