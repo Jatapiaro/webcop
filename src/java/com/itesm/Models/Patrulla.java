@@ -78,6 +78,7 @@ public class Patrulla implements Serializable {
     private boolean decrypted;
 
     public Patrulla() {
+        this.sectorID = new Sector();
         this.decrypted = false;
     }
 
@@ -179,10 +180,10 @@ public class Patrulla implements Serializable {
     public void decrypt() throws Exception {
         if(!this.decrypted){
             Dao d = new Dao();
-            System.out.println(this.placas + " - - " + this.marca);
+            //System.out.println(this.placas + " - - " + this.marca);
             this.placas = d.decrypt(this.placas);
             this.marca = d.decrypt(this.marca);
-            System.out.println(this.placas + " - - " + this.marca);
+            //System.out.println(this.placas + " - - " + this.marca);
             this.decrypted = true;
         }
     }

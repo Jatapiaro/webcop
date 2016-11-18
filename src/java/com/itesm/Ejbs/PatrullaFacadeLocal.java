@@ -25,11 +25,18 @@ public interface PatrullaFacadeLocal {
     Patrulla find(Object id);
 
     List<Patrulla> findAll();
+    
+    List<Patrulla> findAllActivo();
 
     List<Patrulla> findRange(int[] range);
 
     int count();
     
     Patrulla findByPlacas(String placas);
+    
+    Patrulla findByPlacas2(String placas);
+    
+    void delete(Integer id);
+    
     
 }
