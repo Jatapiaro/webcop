@@ -96,7 +96,7 @@ public class Elemento implements Serializable {
 
     public Elemento() {
         this.decrypted = false;
-        this.sectorID = new Sector();
+        this.sectorID = new Sector(); 
     }
 
     public Elemento(Integer idElemento) {
@@ -231,6 +231,13 @@ public class Elemento implements Serializable {
         this.apellidoPaterno = d.encrypt(this.apellidoPaterno);
         this.apellidoMaterno = d.encrypt(this.apellidoMaterno);
         this.password = d.encrypt(this.password);
+    }
+    
+    public void encrypt2() throws Exception{
+        Dao d = new Dao();
+        this.nombre = d.encrypt(this.nombre);
+        this.apellidoPaterno = d.encrypt(this.apellidoPaterno);
+        this.apellidoMaterno = d.encrypt(this.apellidoMaterno);  
     }
 
     public void decrypt() throws Exception {

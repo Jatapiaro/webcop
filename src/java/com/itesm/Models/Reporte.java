@@ -105,6 +105,8 @@ public class Reporte implements Serializable {
     private List<Video> videoList;
 
     public Reporte() {
+        this.sectorID = new Sector();
+        this.camaraID = new Camara();
         this.denuncianteID = new Denunciante();
         this.direccionID = new Direccion();
         this.folio = UUID.randomUUID().toString();
@@ -328,6 +330,9 @@ public class Reporte implements Serializable {
             }
         }
         
+        
+        //this.denuncianteID.encrypt();
+        
     }
     
     public void decrypt() throws Exception {
@@ -336,7 +341,7 @@ public class Reporte implements Serializable {
         this.hecho = d.decrypt(this.hecho);
         this.titulo = d.decrypt(this.titulo);
         this.calle = d.decrypt(this.calle);
-        this.denuncianteID.decrypt();
+        //this.denuncianteID.decrypt();
         this.direccionID.decrypt();
         for(ElementoReporte er : this.getElementoReporteList()){
             er.getElementoID().decrypt();
@@ -366,8 +371,7 @@ public class Reporte implements Serializable {
         this.hecho = d.decrypt(this.hecho);
         this.titulo = d.decrypt(this.titulo);
         this.calle = d.decrypt(this.calle);
-        this.denuncianteID.decrypt();
-        this.direccionID.decrypt();
+        //this.direccionID.decrypt();
     }
     
 }

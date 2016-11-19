@@ -26,6 +26,7 @@ public class SessionController implements Serializable {
 
     private Elemento elemento = null;
     private String placa, psw;
+    
 
     @EJB
     ElementoFacadeLocal elementoEJB;
@@ -56,11 +57,74 @@ public class SessionController implements Serializable {
         String contextPath = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
         FacesContext.getCurrentInstance().getExternalContext().redirect(contextPath);
     }
-
+    
+    
+    public void darAcceso() throws IOException{
+        if(!this.loggedIn()){
+            String cont = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
+            FacesContext.getCurrentInstance().getExternalContext().redirect(cont + "/faces/views/Login.xhtml");
+        }
+    }
+    
+    public void darAccesoMaestro() throws IOException{
+        if(this.loggedIn()){
+            if(!this.esAdminLogeado()){
+                String contextPath = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
+                FacesContext.getCurrentInstance().getExternalContext().redirect(contextPath);
+            }
+        }else{
+            String cont = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
+            FacesContext.getCurrentInstance().getExternalContext().redirect(cont + "/faces/views/Login.xhtml");
+        }
+    }
+    
+    public void darAccesoreporte() throws IOException{
+        if (this.loggedIn()) {
+            if (this.esAdminLogeado() || this.esMinisterioLogeado()) {
+            }else{
+                String contextPath = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
+                FacesContext.getCurrentInstance().getExternalContext().redirect(contextPath); 
+            }
+        } else {
+            String cont = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
+            FacesContext.getCurrentInstance().getExternalContext().redirect(cont + "/faces/views/Login.xhtml");
+        } 
+    }
+    
 
 
     public boolean loggedIn() {
         return (this.getElemento() != null) ? true : false;
+    }
+    
+    public boolean esPoliciaLogeado() throws IOException{
+        if(this.loggedIn() && this.elemento.getNivelAcceso()==0){
+            return true;
+        }else{
+            //String contextPath = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
+            //FacesContext.getCurrentInstance().getExternalContext().redirect(contextPath);
+            return false;
+        }
+    }
+    
+    public boolean esMinisterioLogeado() throws IOException {
+        if (this.loggedIn() && this.elemento.getNivelAcceso() == 1) {
+            return true;
+        } else {
+            //String contextPath = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
+            //FacesContext.getCurrentInstance().getExternalContext().redirect(contextPath);
+            return false;
+        }
+    }
+    
+    public boolean esAdminLogeado() throws IOException {
+        if (this.loggedIn() && this.elemento.getNivelAcceso() == 2) {
+            return true;
+        } else {
+            //String contextPath = FacesContext.getCurrentInstance().getExternalContext().getApplicationContextPath();
+            //FacesContext.getCurrentInstance().getExternalContext().redirect(contextPath);
+            return false;
+        }
     }
 
 

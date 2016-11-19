@@ -25,6 +25,7 @@
     <ui:define name="content">
 
         <f:metadata>
+            <f:event type="preRenderView" listener="#{sessionController.darAcceso()}"/>
             <f:event type="preRenderView" listener="#{reporteController.loadReporte()}"/>
         </f:metadata>
         
@@ -141,7 +142,7 @@
                             <p:row>
                                 <p:column>
                                     <h:form>
-                                        <p:commandButton rendered="#{!infractor.hasImage}" value="Agregar foto del detenido" oncomplete="PF('widgetInfractorFoto').show();" update=":dialogInfractorFoto" actionListener="#{reporteController.encontrarDetenidoParaFoto(infractor.idInfractorReporte)}"/>
+                                        <p:commandButton rendered="#{!infractor.hasImage and sessionController.elemento.nivelAcceso gt 0}" value="Agregar foto del detenido" oncomplete="PF('widgetInfractorFoto').show();" update=":dialogInfractorFoto" actionListener="#{reporteController.encontrarDetenidoParaFoto(infractor.idInfractorReporte)}"/>
                                     </h:form>
                                 </p:column>
                             </p:row>
@@ -154,7 +155,7 @@
                     </p:tab>
                 </p:tabView>
                 <h:form>
-                    <p:commandButton value="Agregar detenido" oncomplete="PF('widgetInfractor').show();" update=":dialogInfractor"/>      
+                    <p:commandButton rendered="#{sessionController.elemento.nivelAcceso gt 0}" value="Agregar detenido" oncomplete="PF('widgetInfractor').show();" update=":dialogInfractor"/>      
                 </h:form>
             </p:tab>
             
@@ -186,7 +187,7 @@
                     </p:tab>
                 </p:tabView>
                 <h:form>
-                    <p:commandButton value="Agregar objeto" oncomplete="PF('widgetObjeto').show();" update=":dialogObjeto"/>    
+                    <p:commandButton rendered="#{sessionController.elemento.nivelAcceso gt 0}" value="Agregar objeto" oncomplete="PF('widgetObjeto').show();" update=":dialogObjeto"/>    
                 </h:form>
             </p:tab>
             
@@ -211,7 +212,7 @@
                     </p:tab>
                 </p:tabView>
                 <h:form>
-                    <p:commandButton actionListener="#{reporteController.resetUploaded()}" value="Agregar foto" oncomplete="PF('widgetFoto').show();" update=":dialogFoto"/>    
+                    <p:commandButton rendered="#{sessionController.elemento.nivelAcceso gt 0}" actionListener="#{reporteController.resetUploaded()}" value="Agregar foto" oncomplete="PF('widgetFoto').show();" update=":dialogFoto"/>    
                 </h:form>
             </p:tab>
             
@@ -230,7 +231,7 @@
                     </p:dataTable>
                 </h:form>
                 <h:form>
-                    <p:commandButton value="Agregar nuevo video" oncomplete="PF('widgetVideo').show();" update=":dialogVideo"/>
+                    <p:commandButton rendered="#{sessionController.elemento.nivelAcceso gt 0}"  value="Agregar nuevo video" oncomplete="PF('widgetVideo').show();" update=":dialogVideo"/>
                 </h:form>
             </p:tab>
             
@@ -261,9 +262,41 @@
                     </p:tab>
                 </p:tabView>
                 <h:form>
-                    <p:commandButton value="Agregar testigo"  oncomplete="PF('widgetTestigo').show();" update=":dialogTestigo"/>    
+                    <p:commandButton rendered="#{sessionController.elemento.nivelAcceso gt 0}" value="Agregar testigo"  oncomplete="PF('widgetTestigo').show();" update=":dialogTestigo"/>    
                 </h:form>
             </p:tab>
+            
+            <p:tab title="Datos del denunciante">
+                <p:panelGrid>
+                    <p:row>
+                        <p:column>
+                            <stron>
+                                <p:outputLabel value="RFC: #{reporteController.reporte.denuncianteID.rfc}"/>
+                            </stron>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Nombre completo: #{reporteController.reporte.denuncianteID}"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputLabel value="Dirección: #{reporteController.reporte.denuncianteID.direccionID}"/>
+                        </p:column>
+                    </p:row>
+                    <p:row>
+                        <p:column>
+                            <p:outputPanel>
+                                <h:outputText rendered="#{not empty reporteController.reporte.denuncianteID.firma}" style="font-size:24px;display:block" value="Firma" />
+                                <p:signature style="width:300px;height:200px;" value="#{reporteController.reporte.denuncianteID.firma}" readonly="true"
+                                             rendered="#{not empty reporteController.reporte.denuncianteID.firma}" backgroundColor="#eaeaea" color="#03a9f4"/>
+                            </p:outputPanel>
+                        </p:column>
+                    </p:row>
+                </p:panelGrid>                
+            </p:tab>            
+
             
         </p:accordionPanel>
         
@@ -484,12 +517,13 @@
         
         <p:dialog header="Ver video" widgetVar="widgetWatchVideo" id="dialogWatchVideo" modal="true">
             <p:media player="quicktime" value="/resources/media/#{reporteController.videoUrl}" width="500" height="300">
-                <f:param name="autostart" value="0"/>
+               
             </p:media>
         </p:dialog>
         
         <p:dialog header="Testigo" widgetVar="widgetTestigo" id="dialogTestigo" modal="true">
             <h:form>
+                <p:messages id="msgt" autoUpdate="true"/>
                 <p:wizard>
                     <p:tab title="Datos generales del testigo">
                         <p:panel header="Nombre del testigo">
@@ -497,7 +531,9 @@
                                 <p:row>
                                     <p:column>
                                         <p:outputLabel for="RFC2" value="RFC"/>
-                                        <p:inputMask id="RFC2" mask="aaaa999999" value="#{reporteController.testigo.rfc}" required="true" label="RFC"/>
+                                        <p:inputMask id="RFC2" mask="aaaa999999" value="#{reporteController.testigo.rfc}" required="true" label="RFC">
+                                            <p:ajax event="change" listener="#{reporteController.testigoRegistrado()}" update="msgt"/>
+                                        </p:inputMask>
                                     </p:column>
                                 </p:row>
                                 <p:row>

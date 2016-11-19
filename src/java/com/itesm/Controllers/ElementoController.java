@@ -58,7 +58,7 @@ public class ElementoController implements Serializable{
     }
     
     public void editar() throws Exception{
-        this.elemento.encrypt();
+        this.elemento.encrypt2();
         this.elementoEJB.edit(elemento);
         this.elemento = null;
         this.elemento = new Elemento();

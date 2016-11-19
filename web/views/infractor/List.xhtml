@@ -25,6 +25,7 @@
     <ui:define name="content">
         
         <f:metadata>
+            <f:event type="preRenderView" listener="#{sessionController.darAcceso()}"/>
             <f:event type="preRenderView" listener="#{infractorController.listar()}"/>
         </f:metadata>
 

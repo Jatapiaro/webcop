@@ -167,6 +167,7 @@ public class ReporteController implements Serializable{
     
     public void crear() throws Exception{
         this.reporte.encrypt();
+        this.reporte.getDenuncianteID().setRfc(this.reporte.getDenuncianteID().getRfc().toUpperCase());
         this.denuncianteEJB.create(this.reporte.getDenuncianteID());
         this.reporteEJB.create(reporte);
         this.redirectToViewPage(this.reporte.getIdReporte());
@@ -516,6 +517,8 @@ public class ReporteController implements Serializable{
             this.reporteEJB.edit(reporte);
             this.video = null;
             this.video = new Video();
+            this.video.setNombre("");
+            this.video.setDescripcion("");
             this.uploaded = true;
         }
     }
@@ -553,7 +556,7 @@ public class ReporteController implements Serializable{
     }
     
     public void agregarTestigo() throws Exception{
-        
+        this.testigo.setRfc(this.testigo.getRfc().toUpperCase());
         this.reporte.encrypt();
         this.testigo.setReporteID(reporte);
         this.testigo.encrypt();
@@ -573,6 +576,16 @@ public class ReporteController implements Serializable{
             }
         }
         return false;
+    }
+    
+    public void testigoRegistrado(){
+        String rfc = this.testigo.getRfc().toUpperCase();
+        for(Testigo t : this.reporte.getTestigoList()){
+            if(t.getRfc().equals(rfc)){
+                FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "El testigo con este RFC ya esta registrado", "El testigo con este RFC ya esta registrado"));
+                return;
+            }
+        }
     }
 
   

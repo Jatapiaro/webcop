@@ -25,6 +25,7 @@
     <ui:define name="content">
 
         <f:metadata>
+            <f:event type="preRenderView" listener="#{sessionController.darAccesoreporte()}"/>
             <f:event type="preRenderView" listener="#{camaraController.listar()}"/>
             <f:event type="preRenderView" listener="#{sectorController.listar()}"/>
         </f:metadata>

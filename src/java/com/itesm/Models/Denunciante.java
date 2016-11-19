@@ -22,6 +22,7 @@ import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -96,8 +97,11 @@ public class Denunciante implements Serializable {
     @JoinColumn(name = "direccionID", referencedColumnName = "codigoPostal")
     @ManyToOne(optional = false)
     private Direccion direccionID;
+    @Transient
+    private boolean decrypted;
 
     public Denunciante() {
+        this.decrypted = false;
         this.direccionID = new Direccion();
     }
 
@@ -227,7 +231,7 @@ public class Denunciante implements Serializable {
 
     @Override
     public String toString() {
-        return "com.itesm.Models.Denunciante[ idDenunciante=" + idDenunciante + " ]";
+        return this.nombre+" "+this.apellidoPaterno+" "+this.apellidoPaterno;
     }
     
     public void encrypt() throws Exception{
@@ -244,16 +248,20 @@ public class Denunciante implements Serializable {
     }
     
     public void decrypt() throws Exception {
-        Dao d = new Dao();
-        this.nombre = d.decrypt(this.nombre);
-        this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
-        this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
-        this.rfc = d.decrypt(this.rfc);
-        this.calle = d.decrypt(this.calle);
-        if(this.numeroInterior!=null){
-            this.numeroInterior = d.decrypt(this.numeroInterior);
+        if(!this.decrypted){
+            Dao d = new Dao();
+            this.nombre = d.decrypt(this.nombre);
+            this.apellidoPaterno = d.decrypt(this.apellidoPaterno);
+            this.apellidoMaterno = d.decrypt(this.apellidoMaterno);
+            this.rfc = d.decrypt(this.rfc);
+            this.calle = d.decrypt(this.calle);
+            if (this.numeroInterior != null) {
+                this.numeroInterior = d.decrypt(this.numeroInterior);
+            }
+            //this.direccionID.decrypt();
+            this.numeroExterior = d.decrypt(this.numeroExterior);
+            this.decrypted = true;
         }
-        this.numeroExterior = d.decrypt(this.numeroExterior);
     }
     
 }

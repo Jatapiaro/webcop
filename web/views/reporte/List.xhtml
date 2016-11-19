@@ -25,6 +25,7 @@
     <ui:define name="content">
 
         <f:metadata>
+            <f:event type="preRenderView" listener="#{sessionController.darAcceso()}"/>
             <f:event type="preRenderView" listener="#{reporteController.listar()}"/>
         </f:metadata>
         
@@ -54,7 +55,7 @@
                     <p:commandButton value="Ver detalles" actionListener="#{reporteController.redirectToViewPage(reporte.idReporte)}"/>
                 </p:column>
             </p:dataTable>
-            <p:commandButton value="Crear reporte" actionListener="#{reporteController.redirectToCreatePage()}"/>
+            <p:commandButton rendered="#{sessionController.elemento.nivelAcceso gt 0}" value="Crear reporte" actionListener="#{reporteController.redirectToCreatePage()}"/>
         </h:form>
 
     </ui:define>

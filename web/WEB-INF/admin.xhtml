@@ -76,12 +76,12 @@
                                 <span>Catálogos</span>
                             </a>
                             <ul class="sub">
-                                <li><h:link value="Infractores" outcome="/faces/views/infractor/List" /></li>
-                                <li><h:link value="Elementos" outcome="/faces/views/elemento/List" /></li>
-                                <li><h:link value="Sectores" outcome="/faces/views/sector/List" /></li>
-                                <li><h:link value="Patrullas" outcome="/faces/views/patrulla/List" /></li>
-                                <li><h:link value="Cámaras" outcome="/faces/views/camara/List" /></li>
-                                <li><h:link value="Reporte" outcome="/faces/views/reporte/List" /></li>
+                                <li><h:link rendered="#{sessionController.loggedIn()}" value="Infractores" outcome="/faces/views/infractor/List" /></li>
+                                <li><h:link rendered="#{sessionController.esAdminLogeado()}" value="Elementos" outcome="/faces/views/elemento/List" /></li>
+                                <li><h:link rendered="#{sessionController.esAdminLogeado()}" value="Sectores" outcome="/faces/views/sector/List" /></li>
+                                <li><h:link rendered="#{sessionController.esAdminLogeado()}" value="Patrullas" outcome="/faces/views/patrulla/List" /></li>
+                                <li><h:link rendered="#{sessionController.esAdminLogeado()}" value="Cámaras" outcome="/faces/views/camara/List" /></li>
+                                <li><h:link rendered="#{sessionController.loggedIn()}" value="Reporte" outcome="/faces/views/reporte/List" /></li>
                             </ul>
                         </li>
 
