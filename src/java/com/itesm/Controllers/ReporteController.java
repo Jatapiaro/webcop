@@ -41,11 +41,13 @@ import java.util.List;
 import java.util.Map;
 import javax.annotation.PostConstruct;
 import javax.ejb.EJB;
+import javax.faces.application.FacesMessage;
 import javax.faces.context.ExternalContext;
 import javax.faces.context.FacesContext;
 import javax.faces.view.ViewScoped;
 import javax.inject.Named;
 import javax.servlet.http.Part;
+import org.primefaces.context.RequestContext;
 
 /**
  *
@@ -268,15 +270,20 @@ public class ReporteController implements Serializable{
     }
     
     public void aniadirElementoReporte() throws Exception{
-        this.reporte.encrypt();
-        this.elementoReporte.setContesto(false);
-        this.elementoReporte.setReporteID(this.reporte);
-        this.reporte.getElementoReporteList().add(elementoReporte);
-        this.elementoReporteEJB.create(elementoReporte);
-        this.reporteEJB.edit(reporte);
-        this.elementoReporte = null;
-        this.elementoReporte = new ElementoReporte();
-        //this.reporte.decrypt();
+        
+        if(this.elementoEstaRegistrado(this.elementoReporte.getElementoID().getPlaca())){
+            FacesContext.getCurrentInstance().addMessage(null, new FacesMessage(FacesMessage.SEVERITY_WARN, "Este elemento ya esta en el reporte", "Este elemento ya esta en el reporte"));
+        }else{
+            this.reporte.encrypt();
+            this.elementoReporte.setContesto(false);
+            this.elementoReporte.setReporteID(this.reporte);
+            this.reporte.getElementoReporteList().add(elementoReporte);
+            this.elementoReporteEJB.create(elementoReporte);
+            this.reporteEJB.edit(reporte);
+            this.elementoReporte = null;
+            this.elementoReporte = new ElementoReporte(); 
+            RequestContext.getCurrentInstance().execute("PF('widgetElementos').hide();");
+        }
     }
     
     public void buscarElemento() throws Exception{
@@ -556,6 +563,16 @@ public class ReporteController implements Serializable{
         this.testigo = null;
         this.testigo = new Testigo();
         
+    }
+    
+    
+    public boolean elementoEstaRegistrado(String placa){
+        for(ElementoReporte er : this.reporte.getElementoReporteList()){
+            if(er.getElementoID().getPlaca().equals(placa)){
+                return true;
+            }
+        }
+        return false;
     }
 
   

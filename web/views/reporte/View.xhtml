@@ -301,13 +301,13 @@
                         </p:column>
                     </p:row>                    
                 </p:panelGrid>
-                <p:commandButton value="Registrar" actionListener="#{reporteController.aniadirElementoReporte()}" oncomplete="if (args &amp;&amp; !args.validationFailed) PF('widgetElementos').hide();" update=":accordion:policias"/>
+                <p:commandButton value="Registrar" actionListener="#{reporteController.aniadirElementoReporte()}" oncomplete="if (args &amp;&amp; !args.validationFailed)" update="ems :accordion:policias"/>
             </h:form>
         </p:dialog>
         
         <p:dialog header="Parte informativo" widgetVar="widgetInformativo" id="dialogInformativo" modal="true">
             <h:form>
-                <p:messages autoUpdate="true"/>
+                <p:messages id="msgs" autoUpdate="true"/>
                 <p:panelGrid>
                     <p:row>
                         <p:column>
