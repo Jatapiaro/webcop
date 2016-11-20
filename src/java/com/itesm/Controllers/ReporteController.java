@@ -166,8 +166,8 @@ public class ReporteController implements Serializable{
     }
     
     public void crear() throws Exception{
-        this.reporte.encrypt();
         this.reporte.getDenuncianteID().setRfc(this.reporte.getDenuncianteID().getRfc().toUpperCase());
+        this.reporte.encrypt();
         this.denuncianteEJB.create(this.reporte.getDenuncianteID());
         this.reporteEJB.create(reporte);
         this.redirectToViewPage(this.reporte.getIdReporte());
