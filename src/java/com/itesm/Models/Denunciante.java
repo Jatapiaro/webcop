@@ -258,7 +258,7 @@ public class Denunciante implements Serializable {
             if (this.numeroInterior != null) {
                 this.numeroInterior = d.decrypt(this.numeroInterior);
             }
-            //this.direccionID.decrypt();
+            this.direccionID.decrypt();
             this.numeroExterior = d.decrypt(this.numeroExterior);
             this.decrypted = true;
         }
