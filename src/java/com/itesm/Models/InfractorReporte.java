@@ -190,7 +190,7 @@ public class InfractorReporte implements Serializable {
     public void makeDelitosString(){
         String s = "";
         for(String st : this.delitosSeleccionados){
-            s+=st;
+            s+=st+", ";
         }
         this.delitos = s;
     }
