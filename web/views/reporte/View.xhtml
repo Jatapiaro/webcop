@@ -109,7 +109,7 @@
                     </p:tab>
                 </p:tabView>
                 <h:form>
-                    <p:commandButton value="Agregar elemento" oncomplete="PF('widgetElementos').show();" update=":dialogElementos"/>
+                    <p:commandButton rendered="#{sessionController.elemento.nivelAcceso gt 0}" value="Agregar elemento" oncomplete="PF('widgetElementos').show();" update=":dialogElementos"/>
                 </h:form>
             </p:tab>
             
@@ -231,7 +231,7 @@
                     </p:dataTable>
                 </h:form>
                 <h:form>
-                    <p:commandButton rendered="#{sessionController.elemento.nivelAcceso gt 0}"  value="Agregar nuevo video" oncomplete="PF('widgetVideo').show();" update=":dialogVideo"/>
+                    <p:commandButton rendered="#{sessionController.elemento.nivelAcceso gt 0}"  value="Agregar nuevo video" actionListener="#{reporteController.resetUploaded()}" oncomplete="PF('widgetVideo').show();" update=":dialogVideo"/>
                 </h:form>
             </p:tab>
             

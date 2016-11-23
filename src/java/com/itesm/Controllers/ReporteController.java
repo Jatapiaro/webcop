@@ -565,7 +565,6 @@ public class ReporteController implements Serializable{
         this.reporteEJB.edit(reporte);
         this.testigo = null;
         this.testigo = new Testigo();
-        
     }
     
     

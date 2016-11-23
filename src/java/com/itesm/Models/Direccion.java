@@ -18,6 +18,7 @@ import javax.persistence.NamedQueries;
 import javax.persistence.NamedQuery;
 import javax.persistence.OneToMany;
 import javax.persistence.Table;
+import javax.persistence.Transient;
 import javax.validation.constraints.NotNull;
 import javax.validation.constraints.Size;
 import javax.xml.bind.annotation.XmlRootElement;
@@ -69,8 +70,11 @@ public class Direccion implements Serializable {
     private List<Denunciante> denuncianteList;
     @OneToMany(cascade = CascadeType.ALL, mappedBy = "idDireccion")
     private List<Camara> camaraList;
+    @Transient
+    private boolean decrypted;
 
     public Direccion() {
+        this.decrypted = false;
     }
 
     public Direccion(Integer codigoPostal) {
@@ -193,10 +197,13 @@ public class Direccion implements Serializable {
     }
 
     public void decrypt() throws Exception {
-        Dao d = new Dao();
-        this.estado = d.decrypt(this.estado);
-        this.municipio = d.decrypt(this.municipio);
-        this.colonia = d.decrypt(this.colonia);
+        if(!this.decrypted){
+            Dao d = new Dao();
+            this.estado = d.decrypt(this.estado);
+            this.municipio = d.decrypt(this.municipio);
+            this.colonia = d.decrypt(this.colonia);
+            this.decrypted = true;
+        }
     }
     
 }
